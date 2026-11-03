@@ -338,10 +338,9 @@ section {
   align-items: center;
 }
 .featured-post__media {
-  display: block;
-  aspect-ratio: 4/3;
-  border-radius: var(--radius);
-  background: var(--plate, var(--ink));
+  background-image: var(--plate-image);
+  background-size: cover;
+  background-position: center;
 }
 .featured-post__meta {
   display: flex;
