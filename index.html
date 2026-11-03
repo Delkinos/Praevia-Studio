@@ -172,37 +172,32 @@
         </div>
 
         <article class="featured-post">
-  <a
-    class="featured-post__media"
-    style="
-      --plate: #1e3af0;
-      --plate-image: url('/assets/images/journal/design.jpg')
-    "
-    href="https://blog.praeviastudio.com/2026/10/designing-in-public-without-performing.html"
-    aria-label="Read: Designing in public without performing"
-  ></a>
-  <div class="featured-post__body">
-    <div class="featured-post__meta">
-      <span class="journal-row__date">Oct 31, 2026</span>
-      <span class="journal-row__tag">Journey</span>
-    </div>
-    <h3 class="featured-post__title">
-      <a href="https://blog.praeviastudio.com/2026/10/designing-in-public-without-performing.html"
-        >Designing in public without performing</a
-      >
-    </h3>
-    <p class="featured-post__excerpt">
-      Most of us design in public the wrong way. We post the polished
-      screenshot, the clean Dribbble shot, and the "launched!" announcement. It
-      looks like progress, but it's a performance.
-    </p>
-    <a
-      class="featured-post__cta"
-      href="https://blog.praeviastudio.com/2026/10/designing-in-public-without-performing.html"
-      >Read the story &rarr;</a
-    >
-  </div>
-</article>
+          <a
+            id="featuredMedia"
+            class="featured-post__media"
+            style="--plate: #1e3af0"
+            href="https://blog.praeviastudio.com"
+            aria-label="Read the latest post from the Journal"
+          ></a>
+          <div class="featured-post__body">
+            <div class="featured-post__meta">
+              <span class="journal-row__date" id="featuredDate">Oct 31, 2026</span>
+              <span class="journal-row__tag" id="featuredTag">Journey</span>
+            </div>
+            <h3 class="featured-post__title">
+              <a id="featuredTitle" href="https://blog.praeviastudio.com"
+                >Designing in public without performing</a
+              >
+            </h3>
+            <p class="featured-post__excerpt" id="featuredExcerpt">
+              Most of us design in public the wrong way. We post the polished
+              screenshot, the clean Dribbble shot, and the "launched!" announcement. It
+              looks like progress, but it's a performance.
+            </p>
+            <a href="https://blog.praeviastudio.com">Read more</a>
+          </div>
+        </article>
+
       </section>
 
       <!-- ================= WORKS ================= -->
@@ -559,5 +554,6 @@
 
     <script src="script.js"></script>
     <script src="blogger-feed.js" defer></script>
+    <script src="featured-post.js" defer></script>
   </body>
 </html>

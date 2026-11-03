@@ -342,6 +342,44 @@ section {
   background-size: cover;
   background-position: center;
 }
+
+/* Designed fallback for posts with no image */
+.featured-post__media.is-text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 22px;
+  overflow: hidden;
+  color: var(--plate-ink, #f4f1e8);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 27px,
+      rgba(255, 255, 255, 0.09) 28px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 27px,
+      rgba(255, 255, 255, 0.09) 28px
+    );
+}
+.featured-post__media .fm-label {
+  font-family: var(--mono, monospace);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.featured-post__media .fm-letter {
+  font-family: var(--display, serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(120px, 18vw, 220px);
+  line-height: 0.75;
+  opacity: 0.92;
+}
 .featured-post__meta {
   display: flex;
   align-items: center;
