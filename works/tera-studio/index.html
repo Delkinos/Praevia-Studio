@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terra Studio | Demo Project</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Elegant Serif + Modern Sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Remix Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet"/>
+
+  <link rel="stylesheet" href="style.css" />
+
+</head>
+<body>
+
+  <!-- CURSOR -->
+  <div class="cursor"></div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="logo">
+      <span class="logo-mark">TS</span>
+    </div>
+
+    <button class="menu-btn">☰</button>
+    
+    
+    <nav class="navbar" id="navbar">
+      <a href="#home" class="nav-link">
+        <iconify-icon icon="stash:home-light">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24">
+            <path d="M0 0h24v24H0z" fill="none" />
+            <path fill="currentColor" d="m12 4.367l9.307 7.238a.5.5 0 0 1-.614.79l-1.193-.928V20a.5.5 0 1 1-1 0v-9.311L12 5.633L5.5 10.69V20a.5.5 0 0 1-1 0v-8.533l-1.193.928a.5.5 0 1 1-.614-.79L4.5 10.2V7.5a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v.367zM6.5 8.55V7.5h-1v1.8z" />
+            <path fill="currentColor" d="M10.5 14.5a.5.5 0 0 0-.5.5v5a.5.5 0 0 1-1 0v-5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 15v5a.5.5 0 1 1-1 0v-5a.5.5 0 0 0-.5-.5z" />
+          </svg>
+        </iconify-icon>
+        <span class="hover-text">Home</span>
+      </a>
+
+      <a href="#blog" class="nav-link">
+        <iconify-icon icon="hugeicons:note">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24">
+            <path d="M0 0h24v24H0z" fill="none" />
+            <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5">
+              <path d="m12.88 7.017l4.774 1.271m-5.796 2.525l2.386.636m-2.267 6.517l.954.255c2.7.72 4.05 1.079 5.114.468c1.063-.61 1.425-1.953 2.148-4.637l1.023-3.797c.724-2.685 1.085-4.027.471-5.085s-1.963-1.417-4.664-2.136l-.954-.255c-2.7-.72-4.05-1.079-5.113-.468c-1.064.61-1.426 1.953-2.15 4.637l-1.022 3.797c-.724 2.685-1.086 4.027-.471 5.085c.614 1.057 1.964 1.417 4.664 2.136Z" />
+              <path d="m12 20.946l-.952.26c-2.694.733-4.04 1.1-5.102.477c-1.06-.622-1.422-1.991-2.143-4.728l-1.021-3.872c-.722-2.737-1.083-4.106-.47-5.184C2.842 6.966 4 7 5.5 7" />
+	          </g>
+          </svg>
+        </iconify-icon>
+        <span class="hover-text">Blog</span>
+      </a>
+
+      <a href="#projects" class="nav-link">
+        <iconify-icon icon="streamline-ultimate-color:project-blueprint-home">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24">
+            <path d="M0 0h24v24H0z" fill="none" />
+            <g fill="none">
+              <path fill="none" d="M4.348 23h17.695a.956.956 0 0 0 .957-.957V4.826a.956.956 0 0 0-.957-.956H4.348z" />
+              <path fill="none" d="M1 19.652V4.348a3.348 3.348 0 1 1 6.696 0v15.304z" />
+		          <path fill="none" d="M4.348 1A3.35 3.35 0 0 0 1 4.348v15.304h3.348z" />
+		          <path fill="#7f5539" d="M14.548 8.945a.48.48 0 0 1 .643 0l3.026 2.75v5.088a.477.477 0 0 1-.478.478h-5.74a.48.48 0 0 1-.477-.478v-5.087z" />
+		          <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M13.435 17.26v-2.39a1.434 1.434 0 1 1 2.87 0v2.39z" />
+		          <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M11.522 11.696v5.087a.48.48 0 0 0 .478.478h5.739a.48.48 0 0 0 .478-.478v-5.087" />
+		          <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M11.522 11.696v5.087a.48.48 0 0 0 .478.478h5.739a.48.48 0 0 0 .478-.478v-5.087" />
+		          <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="m9.61 13.435l4.939-4.49a.48.48 0 0 1 .643 0l4.94 4.49" />
+		          <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M4.348 23a3.348 3.348 0 1 0 0-6.696a3.348 3.348 0 0 0 0 6.696" />
+		          <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M4.348 21.087a1.435 1.435 0 1 0 0-2.87a1.435 1.435 0 0 0 0 2.87" />
+		          <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M1 19.652V4.348a3.348 3.348 0 1 1 6.696 0v15.304" />
+		          <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M4.348 23h17.695a.956.956 0 0 0 .957-.957V4.826a.956.956 0 0 0-.957-.956H10.087" />
+	          </g>
+          </svg>
+        </iconify-icon>
+        <span class="hover-text">Projects</span>
+      </a>
+
+      <a href="#about" class="nav-link">
+        <iconify-icon icon="streamline-cyber:person">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24">
+            <path d="M0 0h24v24H0z" fill="none" />
+            <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10">
+              <path d="m20.5 23.5l-2-7L12 15l-6.5 1.5l-2 7zM8.625 5.812L12 7.5h4.5" />
+              <path d="M16.5 12.25L12 14l-4.5-1.75v-6L12 4.5l4.5 1.75zm-6-2.25v-.5m3 .5v-.5m.953 6.066L12 19.5l-2.453-3.934" />
+            </g>
+          </svg>
+        </iconify-icon>
+        <span class="hover-text">About</span>
+      </a>
+
+      <a href="#contact" class="nav-link">
+        <iconify-icon icon="mage:email">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24">
+            <path d="M0 0h24v24H0z" fill="none" />
+            <g fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect width="18.5" height="17" x="2.682" y="3.5" rx="4" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="m2.729 7.59l7.205 4.13a3.96 3.96 0 0 0 3.975 0l7.225-4.13" />
+            </g>
+          </svg>
+        </iconify-icon>
+        <span class="hover-text">Contact</span>
+      </a>
+    </nav>
+
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main-content">
+
+    <!-- HERO -->
+    <section class="hero section" id="home">
+
+      <div class="hero-content">
+        <p class="mini-title">While(learning) • {build(); • grow();}</p>
+
+        <h1>
+          TERRA <br>
+          STUDIO
+        </h1>
+
+        <p class="hero-text">
+          Documenting a creative journey through digital and physical spaces. Front-end development, art, and design from a different perspective.
+        </p>
+
+        <a href="#projects" class="btn">
+          Explore Work
+          <i class="ri-arrow-right-line"></i>
+        </a>
+      </div>
+
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?q=80&w=1400&auto=format&fit=crop" alt="">
+      </div>
+
+    </section>
+
+    <!-- BLOG -->
+    <section class="content-card blog-layout section" id="blog">
+
+      <div class="blog-left">
+
+        <p class="section-tag">BLOG</p>
+
+        <h2>
+          Insights, ideas, and inspiration.
+        </h2>
+
+        <p>
+          Thoughts on design, strategy, and building better digital experiences.
+        </p>
+
+        <a href="#blog" class="btn secondary">
+          View All Posts
+          <i class="ri-arrow-right-line"></i> 
+        </a>
+
+      </div>
+
+      <div class="blog-grid" id="blogger-grid">
+        
+        <article class="blog-card">
+          <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=900&auto=format&fit=crop" alt="">
+          <span>MAY 12, 2024</span>
+          <h3>The Power of Minimal Design</h3>
+        </article>
+
+        <article class="blog-card">
+          <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=900&auto=format&fit=crop" alt="">
+          <span>APR 28, 2024</span>
+          <h3>Strategy First, Design Second</h3>
+        </article>
+
+        <article class="blog-card">
+          <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?q=80&w=900&auto=format&fit=crop" alt="">
+          <span>APR 10, 2024</span>
+          <h3>Building Brands That Last</h3>
+        </article>
+      
+      </div>
+
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="content-card project-layout section" id="projects">
+
+      <div class="project-left">
+
+        <p class="section-tag">PROJECTS</p>
+
+        <h2>
+          Selected work that speaks.
+        </h2>
+
+        <p>
+          A collection of experiments and finished works. From responsive website to digital canvases and interior concepts
+        </p>
+
+        <a href="#" class="btn secondary">
+          View All Projects
+          <i class="ri-arrow-right-line"></i>
+        </a>
+
+      </div>
+
+      <div class="project-grid">
+
+        <div class="project-card large">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop" alt="">
+          <div class="overlay">
+            <h3>coming soon</h3>
+            <p>Branding • Web Design</p>
+          </div>
+        </div>
+
+        <div class="project-column">
+
+          <div class="project-card small">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop" alt="">
+            <div class="overlay">
+              <h3>coming soon</h3>
+              <p>E-commerce • Web Design</p>
+            </div>
+          </div>
+
+          <div class="project-card small">
+            <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=1200&auto=format&fit=crop" alt="">
+            <div class="overlay">
+              <h3>coming soon</h3>
+              <p>SaaS • Web Design</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+        <!-- ABOUT -->
+    <section class="content-card section" id="about">
+
+      <div class="card-image">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop" alt="">
+      </div>
+
+      <div class="card-content">
+
+        <p class="section-tag">ABOUT</p>
+
+        <h2>
+          TERRA - A Journey
+        </h2>
+
+        <p>
+          I've never been good at staying in one lane. To me, Designing a room, painting on digital canvas, and architecting a front-end interface all come
+          from the same place, The Desire to build something.
+        </p>
+
+        <p>
+          Terra Studio is a living record of my work across the disciplines I love. whether i'm writing clean, complex, functional code or
+          exploring the world of interior design, I'm looking for the same thing, the perfect balance of form and function.
+        </p>
+
+        <p>
+          This is where my skills intersect. It's half portfolio, half laboratory, and full look at the way I see the world.
+        </p>
+
+
+      </div>
+
+    </section>
+
+    <!-- CONTACT -->
+    <section class="content-card contact-layout section" id="contact">
+
+      <div class="contact-left">
+
+        <p class="section-tag">CONTACT</p>
+
+        <h2>
+          Let’s build something great together.
+        </h2>
+
+        <p>
+          Have a project in mind or just want to say hello? We'd love to hear from you.
+        </p>
+
+      </div>
+
+      <div class="contact-right">
+
+        <!-- Contact form-->
+       <form class="contact-form" onsubmit="event.preventDefault(); alert('This is a demo form.'); this.reset();">
+  
+  <div class="form-group">
+    <label for="name">Name</label>
+    <input type="text" name="name" id="name" placeholder="Your Name" required>
+  </div>
+
+  <div class="form-group">
+    <label for="email">Email</label>
+    <input type="email" name="email" id="email" placeholder="email@example.com" required>
+  </div>
+
+  <div class="form-group">
+    <label for="message">Message</label>
+    <textarea name="message" id="message" rows="5" placeholder="How can we help?" required></textarea>
+  </div>
+
+  <button type="submit" class="btn secondary">
+    Send Message
+    <i class="ri-arrow-right-line"></i>
+  </button>
+  
+</form>
+
+      </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+      <p>© 2026 TERRA STUDIO. DEMO PROJECT.</p>
+
+      <div class="footer-nav">
+        <nav class="footer-links">
+      <a href="#home">
+        <span class="line-md--home"></span>
+      </a>
+
+      <a href="#blog">
+        <span class="line-md--file"></span>
+      </a>
+
+      <a href="#projects">
+        <span class="line-md--folder"></span>
+      </a>
+
+      <a href="#about">
+        <span class="line-md--person"></span>
+      </a>
+
+      <a href="#contact">
+        <span class="line-md--email"></span>
+      </a>
+    </nav>
+      </div>
+
+    </footer>
+
+  </main>
+  
+  <script src="script.js"></script>
+</body>
+</html>

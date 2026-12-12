@@ -1,0 +1,712 @@
+:root {
+  --bg: #ede0d4;
+  --card: #e6ccb2;
+  --border: #d3b6ab;
+  --text: #f9f5f3;
+  --muted: #ddb892;
+  --hover: #b08968;
+  --button: #7f5539;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+/* CUSTOM CURSOR */
+
+.cursor {
+  width: 20px;
+  height: 20px;
+  border: 1px solid rgba(237, 224, 212, 1);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  transition: transform 0.1s ease;
+  backdrop-filter: invert(1);
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  width: 110px;
+  height: 100vh;
+  border-right: 1px solid var(--border);
+  position: fixed;
+  left: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 0;
+  background: #7f5539;
+  backdrop-filter: blur(12px);
+  z-index: 1000;
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  font-size: 3rem;
+  font-family: 'Cormorant Garamond', serif;
+  line-height: 0.8;
+  padding-bottom: 50px;
+}
+.logo-mark {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.6rem;
+  font-weight: 500;
+  letter-spacing: 2px;
+  color: var(--text);
+  line-height: 1;
+}
+
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-top: 50px;
+}
+
+.navbar a {
+  width: 70px;
+  height: 70px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.75rem;
+  transition: 0.3s;
+}
+
+nav a i {
+  font-size: 1.1rem;
+}
+
+nav a:hover {
+  background: #aa8b7e;
+  color: #9c6b4a;
+  transform: translateY(-3px);
+  filter: brightness(1.05);
+  box-shadow: 0 8px 20px rgba(127, 85, 57, 0.15);
+  border-radius: 20px 50px 50px 50px;
+}
+
+/* MAIN */
+
+.main-content {
+  width: calc(100% - 110px);
+  margin-left: 110px;
+  padding: 30px;
+}
+
+/* SECTIONS */
+
+.section {
+  margin-bottom: 30px;
+}
+
+.hero,
+.content-card {
+  border: 1px solid var(--border);
+  background: linear-gradient(to bottom right, #b08969, #ddb892);
+  position: relative;
+  overflow: hidden;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 92vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.hero-content {
+  padding: 90px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  z-index: 2;
+}
+
+.mini-title {
+  color: #e6ccb2;
+  letter-spacing: 4px;
+  margin-bottom: 25px;
+  font-size: 0.75rem;
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 6rem;
+  line-height: 0.9;
+  font-weight: 500;
+  margin-bottom: 30px;
+}
+
+.hero-text {
+  max-width: 420px;
+  line-height: 1.8;
+  color: var(--text);
+  margin-bottom: 35px;
+}
+
+.hero-image {
+  height: 100%;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.75;
+}
+
+/* BUTTON */
+
+.btn {
+  width: fit-content;
+  padding: 16px 28px;
+  background: var(--button);
+  border: 1px solid #d3b6ab;
+  color: var(--text);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: 0.35s;
+  letter-spacing: 1px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  background: #9c6b4a;
+  filter: brightness(1.05);
+  box-shadow: 0 8px 20px rgba(127, 85, 57, 0.15);
+}
+
+.secondary {
+  margin-top: 25px;
+}
+
+/* CONTENT CARDS */
+
+.content-card {
+  padding: 60px;
+}
+
+/* ABOUT */
+
+#about {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.card-image img {
+  width: 100%;
+  height: 520px;
+  object-fit: cover;
+}
+
+.card-content h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3rem;
+  font-weight: 500;
+  max-width: 600px;
+  margin: 20px 0;
+}
+
+.card-content p {
+  max-width: 560px;
+  line-height: 1.9;
+  color: var(--text);
+}
+
+.section-tag {
+  letter-spacing: 4px;
+  font-size: 0.75rem;
+  color: var(--text);
+}
+
+/* BLOG */
+
+.blog-layout {
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: 60px;
+}
+
+.blog-left h2,
+.project-left h2,
+.contact-left h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3rem;
+  font-weight: 500;
+  margin: 20px 0;
+}
+
+.blog-left p,
+.project-left p,
+.contact-left p {
+  line-height: 1.9;
+  color: var(--text);
+}
+
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.blog-card img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  margin-bottom: 20px;
+}
+
+.blog-card span {
+  font-size: 0.7rem;
+  color: #777;
+  letter-spacing: 2px;
+}
+
+.blog-card h3 {
+  margin-top: 12px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.7rem;
+  font-weight: 400;
+}
+
+/* PROJECT */
+
+.project-layout {
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: 60px;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 20px;
+}
+
+.project-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.project-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 1s;
+}
+
+.project-card:hover img {
+  transform: scale(1.08);
+}
+
+.large {
+  height: 650px;
+}
+
+.project-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.small {
+  height: 315px;
+}
+
+.overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 30px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+}
+
+.overlay h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  margin-bottom: 6px;
+}
+
+.overlay p {
+  color: #f0e5e1;
+}
+
+/* CONTACT */
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 60px;
+  align-items: center;
+}
+
+.contact-right {
+  border-left: 1px solid var(--border);
+  padding-left: 60px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 28px;
+  color: red;
+}
+
+.contact-item i {
+  font-size: 1.3rem;
+}
+
+/* FOOTER */
+
+.footer {
+  border: 1px solid var(--border);
+  background: linear-gradient(to bottom right, #b08969, #ddb892);
+  padding: 25px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.footer p {
+  color: #f9f5f3;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 30px;
+}
+
+.footer-links a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.8rem;
+  transition: 0.3s;
+}
+
+.footer-links a:hover {
+  background: #6b4226;
+}
+
+/* REVEAL */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(80px);
+  transition: 1s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1200px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-image {
+    height: 600px;
+  }
+
+  .blog-layout,
+  .project-layout,
+  #about,
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .blog-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-right {
+    border-left: none;
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    width: calc(100% - 80px);
+    padding: 15px;
+  }
+
+  .navbar a {
+    width: 20px;
+    height: 20px;
+    transition:
+      color 0.3s ease,
+      transform 0.3s ease;
+  }
+
+  .hero-content {
+    padding: 50px 35px;
+  }
+
+  .hero h1 {
+    font-size: 4rem;
+  }
+
+  .content-card {
+    padding: 35px;
+  }
+
+  .card-content h2,
+  .blog-left h2,
+  .project-left h2,
+  .contact-left h2 {
+    font-size: 2.4rem;
+  }
+}
+
+/* The Active Indicator (Vertical line) */
+.sidebar .navbar a::before {
+  content: '';
+  position: absolute;
+  left: -15px; /* Pulls it to the very edge of the sidebar */
+  top: 10%;
+  height: 80%;
+  width: 4px;
+  background: #007bff; /* Your active color */
+  border-radius: 0 4px 4px 0;
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.sidebar nav a.active {
+  color: #6b4226; /* Active color for text */
+}
+
+.sidebar nav a.active::before {
+  transform: scaleX(1);
+}
+
+/* CONTACT FORM STYLING */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.form-group input,
+.form-group textarea {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: #777;
+  padding: 1rem;
+  border-radius: 4px;
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+/* Hover & Focus States */
+.form-group input:hover,
+.form-group textarea:hover {
+  background: var(--hover);
+  border-color: var(--muted);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--text);
+  background: var(--hover);
+}
+
+/* Ensure the button matches your studio style */
+
+.contact-form .btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+/* Match the layout for your contact section */
+.contact-right {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* MENU BUTTON */
+.menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: var(--text);
+  cursor: pointer; /* Makes it clear the button is clickable */
+  position: relative; /* Preparation for stacking layers */
+  z-index: 101; /* Keeps the button clickable on top of the menu */
+}
+
+@media (max-width: 768px) {
+  .menu-btn {
+    display: block;
+    background: none;
+    border: none;
+    font-size: 24px;
+    padding-right: 30px;
+  }
+
+  /* 1. Reset the layout */
+
+  /* 3. Reclaim the space for the main content block */
+  .main-content {
+    width: 100%; /* Force main content to use all horizontal screen real estate */
+    max-width: 100%;
+    margin-left: 0; /* REMOVE any desktop sidebar margin/offset pushes (CRITICAL) */
+    padding: 15px; /* REMOVE any desktop sidebar padding pushes */
+    padding-top: 80px; /* Push content down slightly so it isn't buried under your 60px mobile header */
+
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+
+  aside {
+    display: none;
+  }
+
+  .sidebar {
+    width: 100%; /* Spans the full width of the screen */
+    height: 60px;
+    position: fixed; /* Optional: Fixes it to the top so it doesn't scroll away */
+    top: 0;
+    left: 0;
+    z-index: 100;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0 20px;
+    align-items: center;
+    box-sizing: border-box; /* Prevents padding from adding to the 100% width */
+  }
+
+  .logo {
+    flex-direction: row;
+    font-size: 1.5rem;
+    gap: 10px;
+    padding-top: 45px;
+    padding-left: 20px;
+  }
+
+  .logo-mark {
+    font-size: 1.6rem;
+  }
+
+  /* CHANGED: Target the specific .navbar class name from your HTML */
+  .navbar {
+    display: none;
+    width: 100px;
+  }
+  .navbar .hover-text {
+    display: none;
+  }
+  .navbar a {
+    width: 20px;
+    height: 40px;
+    transition: color 0.3s ease;
+  }
+
+  /* CHANGED: Combined target class name with your beautiful glassmorphism effect */
+  .navbar.active {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 80px;
+    left: 285px;
+    right: 0;
+    width: 100px;
+    align-items: center;
+    z-index: 100; /* Keeps the menu sitting safely above main page content */
+
+    /* Semi-transparent background */
+    background: #7f5539cc; /* 80% opacity brown tint */
+    /* Highlighting the edges */
+    border: 1px solid rgba(255, 255, 255, 0.384);
+
+    /* Optional: Smooth corners and soft depth shadow */
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    color: #007bff;
+  }
+
+  .footer-nav {
+    display: none;
+  }
+  .cursor {
+    display: none;
+  }
+
+  .sidebar .navbar a::before {
+    display: none; /* Hides the vertical line indicator on mobile */
+  }
+  .sidebar nav a.active::before {
+    transform: scaleX(1);
+  }
+}
