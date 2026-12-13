@@ -1,0 +1,32 @@
+[
+  {
+    "title": "6 Best AI Website Builders for Freelancers &amp; Agencies in 2026 (Tested &amp; Ranked)",
+    "slug": "/blogs/posts/2026/12/01/01.html",
+    "category": "Web Builders",
+    "categorySlug": "web-builders",
+    "date": "2026-12-13",
+    "displayDate": "December 13, 2026",
+    "readTime": "8 min read",
+    "author": "SUVAL",
+    "featured": true,
+    "editorsPick": true,
+    "mustRead": false,
+    "image": "/blogs/posts/2026/12/01/01.png",
+    "excerpt": "We tested Framer, Webflow, Relume, Wix Studio, 10Web, and Hostinger on real client briefs in 2026 to compare speed, design control, pricing, and handoff."
+  },
+  {
+    "title": "Post Title Here",
+    "slug": "/blogs/posts/starter-temp.html",
+    "category": "AI Tools",
+    "categorySlug": "ai-tools",
+    "date": "2026-12-13",
+    "displayDate": "December 13, 2026",
+    "readTime": "7 min read",
+    "author": "SUVAL",
+    "featured": false,
+    "editorsPick": true,
+    "mustRead": false,
+    "image": "/blogs/assets/images/2026/12/your-image.webp",
+    "excerpt": "Write a 150-character SEO summary here."
+  }
+]
