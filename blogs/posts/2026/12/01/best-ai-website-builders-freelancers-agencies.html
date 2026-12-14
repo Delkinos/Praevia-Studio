@@ -241,11 +241,21 @@
   ========================================================== -->
     <header class="site-header">
       <div class="container nav-inner">
-        <div class="nav-left">
-          <a href="/" class="brand">
-            <span class="brand-mark">P</span>
-            <span>Praevia Studio</span>
-          </a>
+        <a href="/" class="brand">
+          <span class="brand-mark">P</span>
+          <span>Praevia Studio</span>
+        </a>
+
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+
+        <div class="nav-drawer" id="nav-drawer">
           <nav class="nav-links" aria-label="Primary Navigation">
             <a href="/category/ai-tools/">AI Tools</a>
             <a href="/category/web-builders/">Web Builders</a>
@@ -253,18 +263,10 @@
             <a href="/category/case-studies/">Case Studies</a>
             <a href="/about/">About</a>
           </nav>
-        </div>
-        <div class="nav-actions">
-          <a href="/#newsletter" class="btn-primary">Subscribe</a>
-          <a
-            href="/contact/"
-            style="
-              font-family: var(--mono);
-              font-size: 0.8rem;
-              font-weight: 600;
-            "
-            >Contact</a
-          >
+          <div class="nav-actions">
+            <a href="/#newsletter" class="btn-primary">Subscribe</a>
+            <a href="/contact/" class="nav-contact-link">Contact</a>
+          </div>
         </div>
       </div>
     </header>
@@ -618,5 +620,16 @@
         </div>
       </div>
     </footer>
+    <script>
+      const menuBtn = document.getElementById('menu-toggle')
+      const navDrawer = document.getElementById('nav-drawer')
+      if (menuBtn && navDrawer) {
+        menuBtn.addEventListener('click', () => {
+          const isOpen = navDrawer.classList.toggle('is-open')
+          menuBtn.setAttribute('aria-expanded', isOpen)
+          menuBtn.textContent = isOpen ? '✕ Close' : '☰'
+        })
+      }
+    </script>
   </body>
 </html>

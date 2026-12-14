@@ -28,7 +28,7 @@
           aria-label="Toggle navigation menu"
           aria-expanded="false"
         >
-          ☰ Menu
+          ☰
         </button>
 
         <div class="nav-drawer" id="nav-drawer">
@@ -40,7 +40,7 @@
             <a href="/about/">About</a>
           </nav>
           <div class="nav-actions">
-            <a href="#newsletter" class="btn-primary">Subscribe</a>
+            <a href="/#newsletter" class="btn-primary">Subscribe</a>
             <a href="/contact/" class="nav-contact-link">Contact</a>
           </div>
         </div>
@@ -226,6 +226,17 @@
           const isOpen = navDrawer.classList.toggle('is-open')
           menuBtn.setAttribute('aria-expanded', isOpen)
           menuBtn.textContent = isOpen ? '✕ Close' : '☰ Menu'
+        })
+      }
+    </script>
+    <script>
+      const menuBtn = document.getElementById('menu-toggle')
+      const navDrawer = document.getElementById('nav-drawer')
+      if (menuBtn && navDrawer) {
+        menuBtn.addEventListener('click', () => {
+          const isOpen = navDrawer.classList.toggle('is-open')
+          menuBtn.setAttribute('aria-expanded', isOpen)
+          menuBtn.textContent = isOpen ? '✕ Close' : '☰'
         })
       }
     </script>

@@ -24,7 +24,7 @@
           aria-label="Toggle navigation menu"
           aria-expanded="false"
         >
-          ☰ Menu
+          ☰
         </button>
 
         <div class="nav-drawer" id="nav-drawer">
@@ -139,7 +139,7 @@
         menuBtn.addEventListener('click', () => {
           const isOpen = navDrawer.classList.toggle('is-open')
           menuBtn.setAttribute('aria-expanded', isOpen)
-          menuBtn.textContent = isOpen ? '✕ Close' : '☰ Menu'
+          menuBtn.textContent = isOpen ? '✕ Close' : '☰'
         })
       }
     </script>
