@@ -12,7 +12,11 @@ function walkPosts(dir, fileList = []) {
     const fullPath = path.join(dir, entry.name)
     if (entry.isDirectory()) {
       walkPosts(fullPath, fileList)
-    } else if (entry.name.endsWith('.html')) {
+    } else if (
+      entry.name.endsWith('.html') &&
+      !entry.name.includes('temp') &&
+      !entry.name.includes('template')
+    ) {
       fileList.push(fullPath)
     }
   }
