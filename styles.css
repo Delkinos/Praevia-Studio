@@ -87,7 +87,7 @@ img {
   width: 30px;
   height: 30px;
   border-radius: var(--radius);
-  background: var(--ink);
+  background: var(--paper);
   color: var(--paper);
   display: inline-flex;
   align-items: center;
