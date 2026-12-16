@@ -1,7 +1,22 @@
 [
   {
+    "title": "How We Built a $0/Month Editorial CMS on Cloudflare Pages &amp; Node.js",
+    "slug": "/blogs/posts/2026/12/zero-cost-static-publishing-stack-cloudflare.html",
+    "category": "Case Studies",
+    "categorySlug": "case-studies",
+    "date": "2026-12-16",
+    "displayDate": "December 16, 2026",
+    "readTime": "7 min read",
+    "author": "SUVAL",
+    "featured": false,
+    "editorsPick": false,
+    "mustRead": true,
+    "image": "/blogs/posts/2026/12/static-publishing-stack.png",
+    "excerpt": "Case study: How Praevia Studio replaced monthly CMS hosting with vanilla HTML, CSS, a 90-line Node.js JSON indexer, GitHub, and Cloudflare Pages for $0/month."
+  },
+  {
     "title": "Make.com vs. Zapier: Real Pricing &amp; Automation Limits Compared",
-    "slug": "/blogs/posts/2026/12/03/make-vs-zapier-automation-pricing.html",
+    "slug": "/blogs/posts/2026/12/make-vs-zapier-automation-pricing.html",
     "category": "Workflows",
     "categorySlug": "workflows",
     "date": "2026-12-15",
@@ -11,27 +26,12 @@
     "featured": false,
     "editorsPick": true,
     "mustRead": true,
-    "image": "/blogs/posts/2026/12/make-vs-zapier.png",
+    "image": "/blogs/assets/images/2026/12/make-vs-zapier.png",
     "excerpt": "We ran real multi-step client workflows on Make.com and Zapier in 2026 to compare credits vs. tasks, polling triggers, free plan limits, and monthly costs at scale."
   },
   {
-    "title": "6 Best AI Website Builders for Freelancers &amp; Agencies in 2026 (Tested &amp; Ranked)",
-    "slug": "/blogs/posts/2026/12/01/best-ai-website-builders-freelancers-agencies.html",
-    "category": "Web Builders",
-    "categorySlug": "web-builders",
-    "date": "2026-12-13",
-    "displayDate": "December 13, 2026",
-    "readTime": "8 min read",
-    "author": "SUVAL",
-    "featured": true,
-    "editorsPick": true,
-    "mustRead": false,
-    "image": "/blogs/posts/2026/12/01/01.png",
-    "excerpt": "We tested Framer, Webflow, Relume, Wix Studio, 10Web, and Hostinger on real client briefs in 2026 to compare speed, design control, pricing, and handoff."
-  },
-  {
     "title": "7 Best AI Voice Generators for YouTube &amp; Faceless Channels in 2026 (Natural Sound Test)",
-    "slug": "/blogs/posts/2026/12/02/best-ai-voice-generators-youtube.html",
+    "slug": "/blogs/posts/2026/12/best-ai-voice-generators-youtube.html",
     "category": "AI Tools",
     "categorySlug": "ai-tools",
     "date": "2026-12-13",
@@ -43,5 +43,20 @@
     "mustRead": false,
     "image": "/blogs/posts/2026/12/02.png",
     "excerpt": "We tested ElevenLabs, Murf AI, PlayHT, WellSaid Labs, Speechify, Clipchamp, and TTSMaker on real YouTube scripts in 2026 to compare voice realism, commercial licensing, and monthly cost."
+  },
+  {
+    "title": "6 Best AI Website Builders for Freelancers &amp; Agencies in 2026 (Tested &amp; Ranked)",
+    "slug": "/blogs/posts/2026/12/best-ai-website-builders-freelancers-agencies.html",
+    "category": "Web Builders",
+    "categorySlug": "web-builders",
+    "date": "2026-12-13",
+    "displayDate": "December 13, 2026",
+    "readTime": "8 min read",
+    "author": "SUVAL",
+    "featured": true,
+    "editorsPick": true,
+    "mustRead": false,
+    "image": "/blogs/assets/images/2026/12/best-ai-website-builders-freelancers-agencies.png",
+    "excerpt": "We tested Framer, Webflow, Relume, Wix Studio, 10Web, and Hostinger on real client briefs in 2026 to compare speed, design control, pricing, and handoff."
   }
 ]

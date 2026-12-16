@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- =========================================================
+       1. BASIC PAGE & MOBILE VIEWPORT SETTINGS
+  ========================================================== -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- =========================================================
+       2. GOOGLE SEO TAGS
+  ========================================================== -->
+    <title>
+      How We Built a $0/Month Editorial CMS on Cloudflare Pages &amp; Node.js
+      (2026 Case Study)
+    </title>
+    <meta
+      name="description"
+      content="Case study: How Praevia Studio replaced monthly CMS hosting with vanilla HTML, CSS, a 90-line Node.js JSON indexer, GitHub, and Cloudflare Pages for $0/month."
+    />
+    <link
+      rel="canonical"
+      href="https://www.praeviastudio.com/blogs/posts/2026/12/zero-cost-static-publishing-stack-cloudflare.html"
+    />
+
+    <!-- =========================================================
+       3. SOCIAL SHARING TAGS (Open Graph)
+  ========================================================== -->
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Praevia Studio" />
+    <meta
+      property="og:title"
+      content="Case Study: Building a $0/Month Static Editorial CMS with Node.js &amp; Cloudflare Pages"
+    />
+    <meta
+      property="og:description"
+      content="Inside the exact local-first publishing architecture behind Praevia Studio: zero database overhead, sub-second page loads, and automated sitemap generation."
+    />
+    <meta
+      property="og:url"
+      content="https://www.praeviastudio.com/blogs/posts/2026/12/zero-cost-static-publishing-stack-cloudflare.html"
+    />
+    <meta
+      property="og:image"
+      content="https://www.praeviastudio.com/blogs/posts/2026/12/static-publishing-stack.png"
+    />
+
+    <!-- =========================================================
+       4. PRAEVIA CMS METADATA (Read automatically by `node publish.js`)
+  ========================================================== -->
+    <meta
+      name="post-title"
+      content="How We Built a $0/Month Editorial CMS on Cloudflare Pages &amp; Node.js"
+    />
+    <meta name="post-category" content="Case Studies" />
+    <meta name="post-date" content="2026-12-16" />
+    <meta name="post-read-time" content="7 min read" />
+    <meta
+      name="post-image"
+      content="/blogs/posts/2026/12/static-publishing-stack.png"
+    />
+    <meta name="post-featured" content="false" />
+    <meta name="post-editors-pick" content="false" />
+    <meta name="post-must-read" content="true" />
+
+    <!-- =========================================================
+       5. STRUCTURED DATA (JSON-LD Article Schema)
+  ========================================================== -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "How We Built a $0/Month Editorial CMS on Cloudflare Pages & Node.js",
+        "description": "Case study: How Praevia Studio replaced monthly CMS hosting with vanilla HTML, CSS, a 90-line Node.js JSON indexer, GitHub, and Cloudflare Pages for $0/month.",
+        "image": "https://www.praeviastudio.com/blogs/posts/2026/12/static-publishing-stack.png",
+        "datePublished": "2026-12-16",
+        "dateModified": "2026-12-16",
+        "author": {
+          "@type": "Person",
+          "name": "SUVAL",
+          "url": "https://www.praeviastudio.com/about/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Praevia Studio",
+          "url": "https://www.praeviastudio.com/"
+        }
+      }
+    </script>
+
+    <!-- Shared Site Stylesheet -->
+    <link rel="stylesheet" href="/styles.css" />
+
+    <!-- Post-Specific Styles -->
+    <style>
+      .post-container {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 40px 24px 72px;
+      }
+      .breadcrumbs {
+        font-family: var(--mono);
+        font-size: 0.75rem;
+        color: var(--muted);
+        margin-bottom: 18px;
+      }
+      .breadcrumbs a:hover {
+        color: var(--cobalt);
+      }
+      .disclosure-box {
+        background: var(--paper-alt);
+        border-left: 3px solid var(--cobalt);
+        padding: 12px 16px;
+        font-size: 0.85rem;
+        color: var(--ink-soft);
+        margin-bottom: 24px;
+        border-radius: 0 var(--radius) var(--radius) 0;
+      }
+      .post-title {
+        font-family: var(--display);
+        font-size: clamp(1.9rem, 3.6vw, 2.65rem);
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: -0.025em;
+        margin: 12px 0 14px;
+      }
+      .post-hero-img {
+        border-radius: var(--radius);
+        overflow: hidden;
+        border: 1px solid var(--line);
+        margin: 24px 0 32px;
+        aspect-ratio: 16 / 9;
+        background: var(--paper-alt);
+      }
+      .verdict-box {
+        background: var(--paper-alt);
+        border: 1px solid var(--ink);
+        border-radius: var(--radius);
+        padding: 24px;
+        margin: 28px 0 36px;
+      }
+      .verdict-box h2 {
+        font-family: var(--display);
+        font-size: 1.25rem;
+        margin-bottom: 12px;
+      }
+      .verdict-box ul {
+        padding-left: 20px;
+      }
+      .verdict-box li {
+        margin-bottom: 10px;
+        font-size: 0.96rem;
+      }
+      .post-body {
+        font-size: 1.05rem;
+        line-height: 1.78;
+        color: var(--ink);
+      }
+      .post-body h2 {
+        font-family: var(--display);
+        font-size: 1.6rem;
+        line-height: 1.25;
+        margin: 42px 0 14px;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+      }
+      .post-body h3 {
+        font-family: var(--display);
+        font-size: 1.2rem;
+        margin: 24px 0 10px;
+      }
+      .post-body p {
+        margin-bottom: 18px;
+      }
+      .post-body ul,
+      .post-body ol {
+        padding-left: 22px;
+        margin-bottom: 20px;
+      }
+      .post-body li {
+        margin-bottom: 8px;
+      }
+      .code-block {
+        background: var(--ink);
+        color: var(--paper);
+        font-family: var(--mono);
+        font-size: 0.85rem;
+        line-height: 1.6;
+        padding: 18px 20px;
+        border-radius: var(--radius);
+        overflow-x: auto;
+        margin: 20px 0 28px;
+      }
+      .table-wrap {
+        overflow-x: auto;
+        margin: 24px 0 32px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--paper);
+      }
+      .comparison-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+        text-align: left;
+      }
+      .comparison-table th,
+      .comparison-table td {
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--line);
+      }
+      .comparison-table th {
+        background: var(--paper-alt);
+        font-family: var(--mono);
+        font-size: 0.76rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .faq-item {
+        border-bottom: 1px solid var(--line);
+        padding: 16px 0;
+      }
+      .faq-item h3 {
+        margin-top: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- =========================================================
+       6. SITE HEADER (With Responsive Mobile Dropdown)
+  ========================================================== -->
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="/" class="brand">
+          <span class="brand-mark">P</span>
+          <span>Praevia Studio</span>
+        </a>
+
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+        >
+          ☰ Menu
+        </button>
+
+        <div class="nav-drawer" id="nav-drawer">
+          <nav class="nav-links" aria-label="Primary Navigation">
+            <a href="/category/ai-tools/">AI Tools</a>
+            <a href="/category/web-builders/">Web Builders</a>
+            <a href="/category/workflows/">Workflows</a>
+            <a href="/category/case-studies/">Case Studies</a>
+            <a href="/about/">About</a>
+          </nav>
+          <div class="nav-actions">
+            <a href="/#newsletter" class="btn-primary">Subscribe</a>
+            <a href="/contact/" class="nav-contact-link">Contact</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- =========================================================
+       7. MAIN ARTICLE CONTENT
+  ========================================================== -->
+    <main class="post-container">
+      <!-- Breadcrumbs -->
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a> /
+        <a href="/category/case-studies/">Case Studies</a> /
+        <span>$0/Month Static Publishing Stack</span>
+      </nav>
+
+      <!-- Editorial Note -->
+      <div class="disclosure-box">
+        <strong>Architecture Note:</strong> This case study documents the live
+        production stack running <code>www.praeviastudio.com</code>. Every tool
+        in this workflow runs on free or open-source tiers with zero recurring
+        hosting fees.
+      </div>
+
+      <!-- Article Header -->
+      <header>
+        <span class="badge-yellow">Case Studies</span>
+        <h1 class="post-title">
+          How We Built a $0/Month Editorial CMS on Cloudflare Pages &amp;
+          Node.js
+        </h1>
+        <div class="card-meta">
+          By SUVAL · Updated December 16, 2026 · 7 min read
+        </div>
+      </header>
+
+      <!-- Featured 16:9 Image -->
+      <figure class="post-hero-img">
+        <img
+          src="/blogs/posts/2026/12/static-publishing-stack.png"
+          alt="Local VS Code static publishing pipeline syncing via GitHub to Cloudflare Pages"
+        />
+      </figure>
+
+      <!-- Architecture Summary Box -->
+      <section class="verdict-box" aria-label="Stack Summary">
+        <h2>Stack Snapshot: Zero-Cost Publication Infrastructure</h2>
+        <ul>
+          <li>
+            <strong>Hosting &amp; Global CDN:</strong> Cloudflare Pages (free
+            tier, unlimited bandwidth, automatic SSL, native
+            <code>_redirects</code> edge routing).
+          </li>
+          <li>
+            <strong>Content Engine:</strong> Vanilla HTML/CSS + a 90-line
+            local Node.js build script (<code>publish.js</code>) that compiles
+            <code>posts.json</code> and <code>sitemap.xml</code> in under 50
+            milliseconds.
+          </li>
+          <li>
+            <strong>Recurring Monthly Software Cost:</strong> <strong>$0/month</strong>
+            (only the annual domain registration renewal).
+          </li>
+        </ul>
+      </section>
+
+      <!-- Main Article Body -->
+      <article class="post-body">
+        <p>
+          Launching an independent tech publication usually starts with a
+          predictable set of recurring bills: $15–$30/month for managed
+          WordPress hosting, paid SEO plugins, caching add-ons, and redirect
+          managers—all before your first article even ranks on Google.
+        </p>
+
+        <p>
+          When consolidating <strong>Praevia Studio</strong> onto a single
+          domain (<code>www.praeviastudio.com</code>), we set a strict rule:
+          <strong>zero recurring software overhead</strong>, full local file
+          ownership in VS Code, and instant global load speeds without
+          database queries or security plugin updates.
+        </p>
+
+        <h2>Cost &amp; Performance Comparison: Traditional CMS vs. Static Stack</h2>
+        <div class="table-wrap">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Layer</th>
+                <th>Managed WordPress / SaaS CMS</th>
+                <th>Praevia Static Stack</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Monthly Hosting</strong></td>
+                <td>$15 – $35 / month</td>
+                <td><strong>$0 / month</strong> (Cloudflare Pages)</td>
+              </tr>
+              <tr>
+                <td><strong>Affiliate Link Cloaking</strong></td>
+                <td>$49 – $99 / year plugin</td>
+                <td><strong>$0</strong> (Native edge <code>_redirects</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>XML Sitemap &amp; Metadata</strong></td>
+                <td>Heavy SEO plugin overhead</td>
+                <td><strong>$0</strong> (Auto-generated by <code>publish.js</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>Contact &amp; Newsletter Forms</strong></td>
+                <td>SMTP plugin + server PHP</td>
+                <td><strong>$0</strong> (Web3Forms free tier)</td>
+              </tr>
+              <tr>
+                <td><strong>Security &amp; Database Maintenance</strong></td>
+                <td>Weekly plugin/core updates</td>
+                <td><strong>None</strong> (Pure static files on CDN)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>How the 4-Part Publishing Pipeline Works</h2>
+        <p>
+          Instead of a heavy database, every article lives as a standalone,
+          semantic HTML file inside <code>blogs/posts/YYYY/MM/</code>. Eight
+          custom <code>&lt;meta name="post-..."&gt;</code> tags in the
+          document <code>&lt;head&gt;</code> act as our structured database
+          fields.
+        </p>
+
+        <h3>1. Metadata-Driven HTML Articles</h3>
+        <p>
+          Each post declares its title, topic category, publication date, read
+          time, thumbnail path, and homepage placement flags right at the top
+          of the HTML file:
+        </p>
+
+        <pre class="code-block">&lt;meta name="post-title" content="Make.com vs. Zapier: Real Pricing Compared" /&gt;
+&lt;meta name="post-category" content="Workflows" /&gt;
+&lt;meta name="post-date" content="2026-12-15" /&gt;
+&lt;meta name="post-featured" content="false" /&gt;
+&lt;meta name="post-editors-pick" content="true" /&gt;</pre>
+
+        <h3>2. The Local Node.js Indexer (<code>publish.js</code>)</h3>
+        <p>
+          Before pushing a new article, running <code>node publish.js</code> in
+          the VS Code terminal scans the <code>blogs/posts/</code> directory,
+          extracts those metadata tags, sorts all posts chronologically, and
+          writes two files automatically:
+        </p>
+        <ul>
+          <li>
+            <strong><code>blogs/posts.json</code>:</strong> A lightweight JSON
+            feed consumed by <code>blog-engine.js</code> to render the
+            homepage hero card, Editor's Pick grid, and topic archive pages
+            dynamically in the browser.
+          </li>
+          <li>
+            <strong><code>sitemap.xml</code>:</strong> An up-to-date XML
+            sitemap combining static routes and newly published articles for
+            Google Search Console.
+          </li>
+        </ul>
+
+        <h3>3. Edge Affiliate Redirects via <code>_redirects</code></h3>
+        <p>
+          Rather than hardcoding long affiliate tracking URLs across dozens of
+          articles, every review button points to a clean internal route like
+          <code>/go/framer</code> or <code>/go/make</code>. A single plain-text
+          <code>_redirects</code> file in the root directory instructs
+          Cloudflare's edge network to forward those paths with a
+          <code>302</code> status—meaning updating a partner URL across the
+          entire site takes editing one line.
+        </p>
+
+        <h3>4. Git Push to Global Deployment</h3>
+        <p>
+          Pushing commits from VS Code to GitHub triggers Cloudflare Pages
+          automatically. Within roughly 30 to 60 seconds, updated HTML, JSON,
+          and sitemap files propagate across Cloudflare's global edge network
+          with automatic HTTPS and Brotli compression.
+        </p>
+
+        <h2>Trade-Offs to Keep in Mind</h2>
+        <p>
+          A static file architecture is not right for every website. If you
+          need user logins, gated member dashboards, or browser-based publishing
+          from a phone without a laptop, a hosted CMS like Ghost or WordPress is
+          more practical. For an independent editorial publication where one
+          editor writes and ships from a desktop environment, eliminating
+          databases and server bills keeps both page speed and profit margins
+          at their peak.
+        </p>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <h3>Can Google Search and AdSense crawl client-rendered homepage cards?</h3>
+          <p>
+            Every individual blog post is pure server-ready HTML with full
+            <code>&lt;title&gt;</code>, canonical, and JSON-LD schema tags in
+            the initial source, and every post URL is listed directly inside
+            <code>sitemap.xml</code> so search crawlers index all articles
+            without relying on JavaScript execution.
+          </p>
+        </div>
+        <div class="faq-item">
+          <h3>How long does it take to publish a new article with this setup?</h3>
+          <p>
+            Once the HTML article and 16:9 image are saved in VS Code, running
+            <code>node publish.js</code> and pushing to GitHub takes under 15
+            seconds.
+          </p>
+        </div>
+      </article>
+
+      <!-- Author Bio Box -->
+      <aside class="widget-box" style="margin-top: 48px">
+        <h3>Written by SUVAL</h3>
+        <p style="margin-bottom: 0">
+          Founder and editor at Praevia Studio, based in Gujarat, India. I
+          design websites, test AI creator tools, and document practical
+          software workflows for freelancers and digital builders.
+          <a href="/about/" style="color: var(--cobalt); font-weight: 600"
+            >More about our testing process →</a
+          >
+        </p>
+      </aside>
+    </main>
+
+    <!-- =========================================================
+       8. SITE FOOTER
+  ========================================================== -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-bottom">
+          <span>© 2026 Praevia Studio. All rights reserved.</span>
+          <span>
+            <a href="/about/">About</a> ·
+            <a href="/contact/">Contact</a> ·
+            <a href="/privacy-policy/">Privacy Policy</a> ·
+            <a href="/disclaimer/">Disclaimer</a> ·
+            <a href="/terms/">Terms</a>
+          </span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Mobile Navigation Toggle Script -->
+    <script>
+      const menuBtn = document.getElementById('menu-toggle');
+      const navDrawer = document.getElementById('nav-drawer');
+      if (menuBtn && navDrawer) {
+        menuBtn.addEventListener('click', () => {
+          const isOpen = navDrawer.classList.toggle('is-open');
+          menuBtn.setAttribute('aria-expanded', isOpen);
+          menuBtn.textContent = isOpen ? '✕ Close' : '☰ Menu';
+        });
+      }
+    </script>
+  </body>
+</html>
