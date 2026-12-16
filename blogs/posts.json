@@ -11,7 +11,7 @@
     "featured": false,
     "editorsPick": false,
     "mustRead": true,
-    "image": "/blogs/posts/2026/12/static-publishing-stack.png",
+    "image": "/blogs/assets/images/2026/12/static-publishing-stack(thumb).png",
     "excerpt": "Case study: How Praevia Studio replaced monthly CMS hosting with vanilla HTML, CSS, a 90-line Node.js JSON indexer, GitHub, and Cloudflare Pages for $0/month."
   },
   {
