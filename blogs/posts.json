@@ -1,5 +1,20 @@
 [
   {
+    "title": "Framer vs. Webflow in 2026: Which Should Freelance Web Designers Choose?",
+    "slug": "/blogs/posts/2026/12/framer-vs-webflow-freelance-designers.html",
+    "category": "Web Builders",
+    "categorySlug": "web-builders",
+    "date": "2026-12-17",
+    "displayDate": "December 17, 2026",
+    "readTime": "8 min read",
+    "author": "SUVAL",
+    "featured": false,
+    "editorsPick": true,
+    "mustRead": true,
+    "image": "/blogs/posts/2026/12/framer-vs-webflow.png",
+    "excerpt": "Hands-on comparison of Framer vs. Webflow in 2026 for freelance web designers: design speed, CMS limits, pricing, code export, and client handoff workflows."
+  },
+  {
     "title": "How We Built a $0/Month Editorial CMS on Cloudflare Pages &amp; Node.js",
     "slug": "/blogs/posts/2026/12/zero-cost-static-publishing-stack-cloudflare.html",
     "category": "Case Studies",
