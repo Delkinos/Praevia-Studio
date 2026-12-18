@@ -11,31 +11,38 @@
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <header class="site-header" id="cms-header">
+    <header class="site-header">
       <div class="container nav-inner">
-        <div class="nav-left">
-          <a href="/" class="brand"
-            ><span class="brand-mark">P</span><span>Praevia Studio</span></a
-          >
-          <nav class="nav-links">
+        <a href="/" class="brand">
+          <img
+            class="brand-mark"
+            src="/assets/images/favicon/logo.png"
+            alt="Praevia Studio"
+          />
+          <span class="brand-text">Praevia Studio</span>
+        </a>
+
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+
+        <div class="nav-drawer" id="nav-drawer">
+          <nav class="nav-links" aria-label="Primary Navigation">
             <a href="/category/ai-tools/">AI Tools</a>
             <a href="/category/web-builders/">Web Builders</a>
             <a href="/category/workflows/">Workflows</a>
             <a href="/category/case-studies/">Case Studies</a>
             <a href="/about/">About</a>
           </nav>
-        </div>
-        <div class="nav-actions">
-          <a href="/#newsletter" class="btn-primary">Subscribe</a>
-          <a
-            href="/contact/"
-            style="
-              font-family: var(--mono);
-              font-size: 0.8rem;
-              font-weight: 600;
-            "
-            >Contact</a
-          >
+          <div class="nav-actions">
+            <a href="/#newsletter" class="btn-primary">Subscribe</a>
+            <a href="/contact/" class="nav-contact-link">Contact</a>
+          </div>
         </div>
       </div>
     </header>
