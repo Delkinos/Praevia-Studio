@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- =========================================================
+       1. BASIC PAGE & MOBILE VIEWPORT SETTINGS
+  ========================================================== -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- =========================================================
+       2. GOOGLE SEO TAGS
+  ========================================================== -->
+    <title>
+      n8n vs. Make.com (2026): Executions vs. Credits &amp; Self-Hosted Costs
+    </title>
+    <meta
+      name="description"
+      content="Compare n8n vs. Make.com in 2026: workflow executions vs. module credits, free self-hosted Community Edition vs. managed cloud pricing, and AI agent limits."
+    />
+    <link
+      rel="canonical"
+      href="https://www.praeviastudio.com/blogs/posts/2026/12/n8n-vs-make-automation-pricing.html"
+    />
+
+    <!-- =========================================================
+       3. SOCIAL SHARING TAGS (Open Graph)
+  ========================================================== -->
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Praevia Studio" />
+    <meta
+      property="og:title"
+      content="n8n vs. Make.com (2026): Executions vs. Credits &amp; Self-Hosted Costs"
+    />
+    <meta
+      property="og:description"
+      content="Hands-on pricing and architecture breakdown comparing n8n's per-execution model and self-hosted Community Edition against Make.com's credit-based visual cloud."
+    />
+    <meta
+      property="og:url"
+      content="https://www.praeviastudio.com/blogs/posts/2026/12/n8n-vs-make-automation-pricing.html"
+    />
+    <meta
+      property="og:image"
+      content="https://www.praeviastudio.com/blogs/posts/2026/12/n8n-vs-make.png"
+    />
+
+    <!-- =========================================================
+       4. PRAEVIA CMS METADATA (Read automatically by `node publish.js`)
+  ========================================================== -->
+    <meta
+      name="post-title"
+      content="n8n vs. Make.com (2026): Executions vs. Credits &amp; Self-Hosted Costs"
+    />
+    <meta name="post-category" content="Workflows" />
+    <meta name="post-date" content="2026-12-20" />
+    <meta name="post-read-time" content="8 min read" />
+    <meta name="post-image" content="/blogs/posts/2026/12/n8n-vs-make.png" />
+    <meta name="post-featured" content="false" />
+    <meta name="post-editors-pick" content="true" />
+    <meta name="post-must-read" content="false" />
+
+    <!-- =========================================================
+       5. STRUCTURED DATA (JSON-LD Article Schema)
+  ========================================================== -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "n8n vs. Make.com (2026): Executions vs. Credits & Self-Hosted Costs",
+        "description": "Compare n8n vs. Make.com in 2026: workflow executions vs. module credits, free self-hosted Community Edition vs. managed cloud pricing, and AI agent limits.",
+        "image": "https://www.praeviastudio.com/blogs/posts/2026/12/n8n-vs-make.png",
+        "datePublished": "2026-12-20",
+        "dateModified": "2026-12-20",
+        "author": {
+          "@type": "Person",
+          "name": "SUVAL",
+          "url": "https://www.praeviastudio.com/about/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Praevia Studio",
+          "url": "https://www.praeviastudio.com/"
+        }
+      }
+    </script>
+
+    <!-- Shared Site Stylesheet -->
+    <link rel="stylesheet" href="/styles.css" />
+
+    <!-- Post-Specific Styles -->
+    <style>
+      .post-container {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 40px 24px 72px;
+      }
+      .breadcrumbs {
+        font-family: var(--mono);
+        font-size: 0.75rem;
+        color: var(--muted);
+        margin-bottom: 18px;
+      }
+      .breadcrumbs a:hover {
+        color: var(--cobalt);
+      }
+      .disclosure-box {
+        background: var(--paper-alt);
+        border-left: 3px solid var(--cobalt);
+        padding: 12px 16px;
+        font-size: 0.85rem;
+        color: var(--ink-soft);
+        margin-bottom: 24px;
+        border-radius: 0 var(--radius) var(--radius) 0;
+      }
+      .post-title {
+        font-family: var(--display);
+        font-size: clamp(1.9rem, 3.6vw, 2.65rem);
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: -0.025em;
+        margin: 12px 0 14px;
+      }
+      .post-hero-img {
+        border-radius: var(--radius);
+        overflow: hidden;
+        border: 1px solid var(--line);
+        margin: 24px 0 32px;
+        aspect-ratio: 16 / 9;
+        background: var(--paper-alt);
+      }
+      .verdict-box {
+        background: var(--paper-alt);
+        border: 1px solid var(--ink);
+        border-radius: var(--radius);
+        padding: 24px;
+        margin: 28px 0 36px;
+      }
+      .verdict-box h2 {
+        font-family: var(--display);
+        font-size: 1.25rem;
+        margin-bottom: 12px;
+      }
+      .verdict-box ul {
+        padding-left: 20px;
+      }
+      .verdict-box li {
+        margin-bottom: 10px;
+        font-size: 0.96rem;
+      }
+      .verdict-box a {
+        color: var(--cobalt);
+        font-weight: 600;
+      }
+      .post-body {
+        font-size: 1.05rem;
+        line-height: 1.78;
+        color: var(--ink);
+      }
+      .post-body h2 {
+        font-family: var(--display);
+        font-size: 1.6rem;
+        line-height: 1.25;
+        margin: 42px 0 14px;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+      }
+      .post-body h3 {
+        font-family: var(--display);
+        font-size: 1.2rem;
+        margin: 24px 0 10px;
+      }
+      .post-body p {
+        margin-bottom: 18px;
+      }
+      .post-body ul,
+      .post-body ol {
+        padding-left: 22px;
+        margin-bottom: 20px;
+      }
+      .post-body li {
+        margin-bottom: 8px;
+      }
+      .table-wrap {
+        overflow-x: auto;
+        margin: 24px 0 32px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--paper);
+      }
+      .comparison-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+        text-align: left;
+      }
+      .comparison-table th,
+      .comparison-table td {
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--line);
+      }
+      .comparison-table th {
+        background: var(--paper-alt);
+        font-family: var(--mono);
+        font-size: 0.76rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .callout-note {
+        background: var(--paper-alt);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 18px 20px;
+        margin: 24px 0;
+        font-size: 0.95rem;
+      }
+      .cta-btn {
+        display: inline-block;
+        background: var(--cobalt);
+        color: #ffffff;
+        font-family: var(--mono);
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        padding: 11px 20px;
+        border-radius: var(--radius);
+        margin: 6px 0 24px;
+      }
+      .cta-btn:hover {
+        background: var(--ink);
+        color: #ffffff;
+      }
+      .faq-item {
+        border-bottom: 1px solid var(--line);
+        padding: 16px 0;
+      }
+      .faq-item h3 {
+        margin-top: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- =========================================================
+       6. SITE HEADER (With Responsive Mobile Dropdown)
+  ========================================================== -->
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="/" class="brand">
+          <img
+            class="brand-mark"
+            src="/assets/images/favicon/logo.png"
+            alt="Praevia Studio"
+          />
+          <span class="brand-text">Praevia Studio</span>
+        </a>
+
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+
+        <div class="nav-drawer" id="nav-drawer">
+          <nav class="nav-links" aria-label="Primary Navigation">
+            <a href="/category/ai-tools/">AI Tools</a>
+            <a href="/category/web-builders/">Web Builders</a>
+            <a href="/category/workflows/">Workflows</a>
+            <a href="/category/case-studies/">Case Studies</a>
+            <a href="/about/">About</a>
+          </nav>
+          <div class="nav-actions">
+            <a href="/#newsletter" class="btn-primary">Subscribe</a>
+            <a href="/contact/" class="nav-contact-link">Contact</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- =========================================================
+       7. MAIN ARTICLE CONTENT
+  ========================================================== -->
+    <main class="post-container">
+      <!-- Breadcrumbs -->
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a> / <a href="/category/workflows/">Workflows</a> /
+        <span>n8n vs. Make.com (2026)</span>
+      </nav>
+
+      <!-- Affiliate Disclosure -->
+      <div class="disclosure-box">
+        <strong>Affiliate Disclosure:</strong> Some outbound links in this guide
+        are affiliate links (routed via <code>/go/</code>). If you purchase a
+        paid plan through them, Praevia Studio may earn a commission at zero
+        extra cost to you.
+      </div>
+
+      <!-- Article Header -->
+      <header>
+        <span class="badge-yellow">Workflows</span>
+        <h1 class="post-title">
+          n8n vs. Make.com (2026): Executions vs. Credits &amp; Self-Hosted
+          Costs
+        </h1>
+        <div class="card-meta">
+          By SUVAL · Updated December 20, 2026 · 8 min read
+        </div>
+      </header>
+
+      <!-- Featured 16:9 Image -->
+      <figure class="post-hero-img">
+        <img
+          src="/blogs/posts/2026/12/n8n-vs-make.png"
+          alt="Comparison of n8n node-based AI agent workflow canvas and Make.com visual scenario builder"
+        />
+      </figure>
+
+      <!-- Quick Verdict Box -->
+      <section class="verdict-box" aria-label="Quick Verdict">
+        <h2>Quick Verdict: Should You Pick n8n or Make.com?</h2>
+        <ul>
+          <li>
+            <strong>Choose Make.com if:</strong> You want a managed, zero-server
+            visual builder with a generous free tier (1,000 credits/mo) and low
+            entry cloud pricing ($12/mo Core billed annually for 10,000
+            credits). —
+            <a href="/go/make" rel="nofollow sponsored"
+              >Start Free on Make.com →</a
+            >
+          </li>
+          <li>
+            <strong>Choose n8n if:</strong> You build heavy multi-step
+            workflows, AI agent loops, or custom code pipelines and want
+            per-execution cloud billing (from €20/mo billed annually) or the
+            free self-hosted Community Edition on your own VPS. —
+            <a href="/go/n8n" rel="nofollow sponsored"
+              >Try n8n Cloud or Self-Host →</a
+            >
+          </li>
+        </ul>
+      </section>
+
+      <!-- Main Article Body -->
+      <article class="post-body">
+        <p>
+          If you already outgrew Zapier's task pricing (covered in our
+          <a
+            href="/blogs/posts/2026/12/make-vs-zapier-automation-pricing.html"
+            style="color: var(--cobalt); font-weight: 600"
+            >Make.com vs. Zapier breakdown</a
+          >), your next decision almost always narrows down to
+          <strong>n8n</strong> and <strong>Make.com</strong>. Both offer visual
+          node canvases, webhooks, branching routers, and deep AI
+          integrations—but they differ sharply in how they meter usage and who
+          manages the servers.
+        </p>
+
+        <h2>Side-by-Side Comparison (2026)</h2>
+        <div class="table-wrap">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Feature / Limit</th>
+                <th>n8n (2026)</th>
+                <th>Make.com (2026)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Billing Unit</strong></td>
+                <td>
+                  <strong>Workflow executions</strong> (1 full run, unlimited
+                  steps)
+                </td>
+                <td>
+                  <strong>Credits</strong> (1 credit per module execution; 2/sec
+                  for custom code)
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Free Option</strong></td>
+                <td>
+                  Self-hosted Community Edition ($0 software + VPS cost); Cloud
+                  free trial
+                </td>
+                <td>
+                  $0 Cloud Free plan (1,000 credits/mo, 2 active scenarios,
+                  15-min interval)
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Entry Paid Cloud Plan</strong></td>
+                <td>
+                  <strong>Starter:</strong> €20/mo annual (€24 monthly) for
+                  2,500 executions
+                </td>
+                <td><strong>Core:</strong> $12/mo annual for 10,000 credits</td>
+              </tr>
+              <tr>
+                <td><strong>Mid-Tier Cloud Plan</strong></td>
+                <td>
+                  <strong>Pro:</strong> €50/mo annual (€60 monthly) for 10,000
+                  executions
+                </td>
+                <td>
+                  <strong>Pro:</strong> $21/mo annual for 10,000 credits (Teams:
+                  $38/mo)
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Self-Hosting Available?</strong></td>
+                <td>
+                  Yes (Community Edition free; Business license €667/mo annual)
+                </td>
+                <td>No (cloud-hosted only)</td>
+              </tr>
+              <tr>
+                <td><strong>Native App Directory</strong></td>
+                <td>
+                  Hundreds of native nodes + custom HTTP/JS/Python &amp; AI
+                  agents
+                </td>
+                <td>
+                  3,500+ native apps + custom HTTP/JSON &amp; Make Code App
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Users / Seats</strong></td>
+                <td>Unlimited users on Starter through Enterprise</td>
+                <td>
+                  Role-based teams unlocked on Teams ($38/mo) &amp; Enterprise
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>1. How Billing Works: Executions vs. Credits</h2>
+        <p>
+          The single biggest architectural difference between n8n and Make.com
+          is what increments your meter:
+        </p>
+        <ul>
+          <li>
+            <strong>n8n bills per workflow execution:</strong> A 50-node
+            workflow with loops and arrays still counts as
+            <strong>1 execution</strong> from trigger to finish. That makes
+            complex data-processing runs and AI agents far more predictable on
+            n8n.
+          </li>
+          <li>
+            <strong>Make.com bills per module credit:</strong> Every module that
+            runs—including triggers, search steps, and iterators—consumes
+            credits, and running custom JavaScript or Python via the Make Code
+            App bills <strong>2 credits per second</strong> of execution time.
+          </li>
+        </ul>
+
+        <div class="callout-note">
+          <strong>Rule of Thumb for Freelancers:</strong> Short 2-to-4 step
+          automations (like forwarding a form lead to a CRM) are usually cheaper
+          on Make.com's <strong>$12/month Core</strong> plan. Heavy 15-to-50
+          step workflows—especially those looping over Shopify line items or
+          chaining AI agent tool calls—typically cost less per run on n8n.
+        </div>
+
+        <h2>2. Managed Cloud vs. Self-Hosted Control</h2>
+        <p>
+          <strong>Make.com</strong> is entirely cloud-managed: you never touch
+          Docker, SSL certificates, database backups, or version upgrades. For
+          solo web designers and agencies handing scenarios over to clients,
+          that zero-maintenance setup saves hours every month.
+        </p>
+        <p>
+          <strong>n8n</strong> gives you a choice. You can pay for n8n Cloud
+          (starting at <strong>€20/month billed annually</strong> for Starter
+          with 5 concurrent executions, or <strong>€50/month</strong> for Pro
+          with 10,000 executions), or deploy the free
+          <strong>self-hosted Community Edition</strong> on a $5–$20/month VPS
+          with no vendor execution cap. Self-hosting is ideal if you already
+          manage Linux servers or handle sensitive client data that needs to
+          stay on private infrastructure.
+        </p>
+
+        <h2>3. Developer Experience &amp; AI Agents</h2>
+        <p>
+          <strong>n8n</strong> leans strongly toward technical builders: it
+          includes native AI agent nodes, MCP support, built-in JavaScript and
+          Python execution, and generous Assistant credits on Cloud plans
+          (1,600/month on Starter and up to 9,600/month on Pro).
+        </p>
+        <p>
+          <strong>Make.com</strong> offers a faster visual onboarding curve for
+          non-developers, 3,500+ ready-made app connectors, and direct API-key
+          connections to OpenAI, Anthropic, and other AI providers across all
+          paid plans (Core and above).
+        </p>
+
+        <a href="/go/make" class="cta-btn" rel="nofollow sponsored"
+          >Try Make.com Free (1,000 Credits) →</a
+        >
+        <a
+          href="/go/n8n"
+          class="cta-btn"
+          rel="nofollow sponsored"
+          style="background: var(--ink); margin-left: 10px"
+          >Explore n8n Cloud &amp; Self-Hosted →</a
+        >
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <h3>Is self-hosted n8n really free?</h3>
+          <p>
+            The n8n Community Edition software is free with no vendor execution
+            cap, though you still pay for your own VPS hosting (typically
+            $5–$20/month for a small instance) and handle updates, backups, and
+            security. Enterprise features such as SSO/LDAP, Git version control,
+            and multiple environments require the paid Business license
+            (€667/month billed annually, self-hosted).
+          </p>
+        </div>
+        <div class="faq-item">
+          <h3>Which platform is easier for a beginner?</h3>
+          <p>
+            <strong>Make.com</strong> is generally quicker for beginners to
+            learn because its cloud workspace requires zero server setup and
+            provides visual templates across 3,500+ popular SaaS apps.
+          </p>
+        </div>
+      </article>
+
+      <!-- Author Bio Box -->
+      <aside class="widget-box" style="margin-top: 48px">
+        <h3>Written by SUVAL</h3>
+        <p style="margin-bottom: 0">
+          Founder and editor at Praevia Studio, based in Gujarat, India. I
+          design websites, test AI creator tools, and document practical
+          software workflows for freelancers and digital builders.
+          <a href="/about/" style="color: var(--cobalt); font-weight: 600"
+            >More about our testing process →</a
+          >
+        </p>
+      </aside>
+    </main>
+
+    <!-- =========================================================
+       8. SITE FOOTER
+  ========================================================== -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-bottom">
+          <span>© 2026 Praevia Studio. All rights reserved.</span>
+          <span>
+            <a href="/about/">About</a> · <a href="/contact/">Contact</a> ·
+            <a href="/privacy-policy/">Privacy Policy</a> ·
+            <a href="/disclaimer/">Disclaimer</a> ·
+            <a href="/terms/">Terms</a>
+          </span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Mobile Navigation Toggle Script -->
+    <script>
+      const menuBtn = document.getElementById('menu-toggle')
+      const navDrawer = document.getElementById('nav-drawer')
+      if (menuBtn && navDrawer) {
+        menuBtn.addEventListener('click', () => {
+          const isOpen = navDrawer.classList.toggle('is-open')
+          menuBtn.setAttribute('aria-expanded', isOpen)
+          menuBtn.textContent = isOpen ? '✕ Close' : '☰ Menu'
+        })
+      }
+    </script>
+  </body>
+</html>

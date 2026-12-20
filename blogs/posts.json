@@ -1,5 +1,20 @@
 [
   {
+    "title": "n8n vs. Make.com (2026): Executions vs. Credits &amp; Self-Hosted Costs",
+    "slug": "/blogs/posts/2026/12/n8n-vs-make-automation-pricing.html",
+    "category": "Workflows",
+    "categorySlug": "workflows",
+    "date": "2026-12-20",
+    "displayDate": "December 20, 2026",
+    "readTime": "8 min read",
+    "author": "SUVAL",
+    "featured": false,
+    "editorsPick": true,
+    "mustRead": false,
+    "image": "/blogs/posts/2026/12/n8n-vs-make.png",
+    "excerpt": "Compare n8n vs. Make.com in 2026: workflow executions vs. module credits, free self-hosted Community Edition vs. managed cloud pricing, and AI agent limits."
+  },
+  {
     "title": "Relume vs. Lovable (2026): AI Sitemaps vs. Full-Stack Apps",
     "slug": "/blogs/posts/2026/12/relume-vs-lovable-ai-design-to-app.html",
     "category": "Web Builders",
