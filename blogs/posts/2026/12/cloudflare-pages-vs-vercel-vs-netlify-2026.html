@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- =========================================================
+       1. BASIC PAGE & MOBILE VIEWPORT SETTINGS
+  ========================================================== -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- =========================================================
+       2. GOOGLE SEO TAGS
+  ========================================================== -->
+    <title>
+      Cloudflare Pages vs. Vercel vs. Netlify (2026): Real Free Tier Limits
+      &amp; Costs
+    </title>
+    <meta
+      name="description"
+      content="Compare Cloudflare Pages, Vercel, and Netlify in 2026: real free plan bandwidth and credit limits, commercial use rules, build caps, and costs at scale."
+    />
+    <link
+      rel="canonical"
+      href="https://www.praeviastudio.com/blogs/posts/2026/12/cloudflare-pages-vs-vercel-vs-netlify-2026.html"
+    />
+
+    <!-- =========================================================
+       3. SOCIAL SHARING TAGS (Open Graph)
+  ========================================================== -->
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Praevia Studio" />
+    <meta
+      property="og:title"
+      content="Cloudflare Pages vs. Vercel vs. Netlify (2026): Real Free Tier Limits &amp; Costs"
+    />
+    <meta
+      property="og:description"
+      content="Side-by-side breakdown of Cloudflare Pages (free unlimited static bandwidth), Netlify's 300-credit free pool, and Vercel's Hobby vs. $20/mo Pro plans in 2026."
+    />
+    <meta
+      property="og:url"
+      content="https://www.praeviastudio.com/blogs/posts/2026/12/cloudflare-pages-vs-vercel-vs-netlify-2026.html"
+    />
+    <meta
+      property="og:image"
+      content="https://www.praeviastudio.com/blogs/posts/2026/12/cloudflare-vercel-netlify.png"
+    />
+
+    <!-- =========================================================
+       4. PRAEVIA CMS METADATA (Read automatically by `node publish.js`)
+  ========================================================== -->
+    <meta
+      name="post-title"
+      content="Cloudflare Pages vs. Vercel vs. Netlify (2026): Free Limits &amp; Real Costs"
+    />
+    <meta name="post-category" content="Case Studies" />
+    <meta name="post-date" content="2026-12-23" />
+    <meta name="post-read-time" content="8 min read" />
+    <meta
+      name="post-image"
+      content="/blogs/posts/2026/12/cloudflare-vercel-netlify.png"
+    />
+    <meta name="post-featured" content="false" />
+    <meta name="post-editors-pick" content="true" />
+    <meta name="post-must-read" content="false" />
+
+    <!-- =========================================================
+       5. STRUCTURED DATA (JSON-LD Article Schema)
+  ========================================================== -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Cloudflare Pages vs. Vercel vs. Netlify (2026): Free Limits & Real Costs",
+        "description": "Compare Cloudflare Pages, Vercel, and Netlify in 2026: real free plan bandwidth and credit limits, commercial use rules, build caps, and costs at scale.",
+        "image": "https://www.praeviastudio.com/blogs/posts/2026/12/cloudflare-vercel-netlify.png",
+        "datePublished": "2026-12-23",
+        "dateModified": "2026-12-23",
+        "author": {
+          "@type": "Person",
+          "name": "SUVAL",
+          "url": "https://www.praeviastudio.com/about/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Praevia Studio",
+          "url": "https://www.praeviastudio.com/"
+        }
+      }
+    </script>
+
+    <!-- Shared Site Stylesheet -->
+    <link rel="stylesheet" href="/styles.css" />
+
+    <!-- Post-Specific Styles -->
+    <style>
+      .post-container {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 40px 24px 72px;
+      }
+      .breadcrumbs {
+        font-family: var(--mono);
+        font-size: 0.75rem;
+        color: var(--muted);
+        margin-bottom: 18px;
+      }
+      .breadcrumbs a:hover {
+        color: var(--cobalt);
+      }
+      .disclosure-box {
+        background: var(--paper-alt);
+        border-left: 3px solid var(--cobalt);
+        padding: 12px 16px;
+        font-size: 0.85rem;
+        color: var(--ink-soft);
+        margin-bottom: 24px;
+        border-radius: 0 var(--radius) var(--radius) 0;
+      }
+      .post-title {
+        font-family: var(--display);
+        font-size: clamp(1.9rem, 3.6vw, 2.65rem);
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: -0.025em;
+        margin: 12px 0 14px;
+      }
+      .post-hero-img {
+        border-radius: var(--radius);
+        overflow: hidden;
+        border: 1px solid var(--line);
+        margin: 24px 0 32px;
+        aspect-ratio: 16 / 9;
+        background: var(--paper-alt);
+      }
+      .verdict-box {
+        background: var(--paper-alt);
+        border: 1px solid var(--ink);
+        border-radius: var(--radius);
+        padding: 24px;
+        margin: 28px 0 36px;
+      }
+      .verdict-box h2 {
+        font-family: var(--display);
+        font-size: 1.25rem;
+        margin-bottom: 12px;
+      }
+      .verdict-box ul {
+        padding-left: 20px;
+      }
+      .verdict-box li {
+        margin-bottom: 10px;
+        font-size: 0.96rem;
+      }
+      .post-body {
+        font-size: 1.05rem;
+        line-height: 1.78;
+        color: var(--ink);
+      }
+      .post-body h2 {
+        font-family: var(--display);
+        font-size: 1.6rem;
+        line-height: 1.25;
+        margin: 42px 0 14px;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+      }
+      .post-body h3 {
+        font-family: var(--display);
+        font-size: 1.2rem;
+        margin: 24px 0 10px;
+      }
+      .post-body p {
+        margin-bottom: 18px;
+      }
+      .post-body ul,
+      .post-body ol {
+        padding-left: 22px;
+        margin-bottom: 20px;
+      }
+      .post-body li {
+        margin-bottom: 8px;
+      }
+      .table-wrap {
+        overflow-x: auto;
+        margin: 24px 0 32px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--paper);
+      }
+      .comparison-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+        text-align: left;
+      }
+      .comparison-table th,
+      .comparison-table td {
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--line);
+      }
+      .comparison-table th {
+        background: var(--paper-alt);
+        font-family: var(--mono);
+        font-size: 0.76rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .callout-note {
+        background: var(--paper-alt);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 18px 20px;
+        margin: 24px 0;
+        font-size: 0.95rem;
+      }
+      .faq-item {
+        border-bottom: 1px solid var(--line);
+        padding: 16px 0;
+      }
+      .faq-item h3 {
+        margin-top: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- =========================================================
+       6. SITE HEADER (With Responsive Mobile Dropdown)
+  ========================================================== -->
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="/" class="brand">
+          <img
+            class="brand-mark"
+            src="/assets/images/favicon/logo.png"
+            alt="Praevia Studio"
+          />
+          <span class="brand-text">Praevia Studio</span>
+        </a>
+
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+
+        <div class="nav-drawer" id="nav-drawer">
+          <nav class="nav-links" aria-label="Primary Navigation">
+            <a href="/category/ai-tools/">AI Tools</a>
+            <a href="/category/web-builders/">Web Builders</a>
+            <a href="/category/workflows/">Workflows</a>
+            <a href="/category/case-studies/">Case Studies</a>
+            <a href="/about/">About</a>
+          </nav>
+          <div class="nav-actions">
+            <a href="/#newsletter" class="btn-primary">Subscribe</a>
+            <a href="/contact/" class="nav-contact-link">Contact</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- =========================================================
+       7. MAIN ARTICLE CONTENT
+  ========================================================== -->
+    <main class="post-container">
+      <!-- Breadcrumbs -->
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a> /
+        <a href="/category/case-studies/">Case Studies</a> /
+        <span>Cloudflare Pages vs. Vercel vs. Netlify (2026)</span>
+      </nav>
+
+      <!-- Editorial Note -->
+      <div class="disclosure-box">
+        <strong>Editorial Note:</strong> Praevia Studio runs in production on
+        Cloudflare Pages. All limits and pricing tiers below are checked against
+        2026 published documentation—always verify current quotas before
+        committing a high-traffic client site.
+      </div>
+
+      <!-- Article Header -->
+      <header>
+        <span class="badge-yellow">Case Studies</span>
+        <h1 class="post-title">
+          Cloudflare Pages vs. Vercel vs. Netlify (2026): Real Free Tier Limits
+          &amp; Costs
+        </h1>
+        <div class="card-meta">
+          By SUVAL · Updated December 23, 2026 · 8 min read
+        </div>
+      </header>
+
+      <!-- Featured 16:9 Image -->
+      <figure class="post-hero-img">
+        <img
+          src="/blogs/posts/2026/12/cloudflare-vercel-netlify.png"
+          alt="Side-by-side comparison of Cloudflare Pages, Vercel, and Netlify hosting limits and pricing in 2026"
+        />
+      </figure>
+
+      <!-- Quick Verdict Box -->
+      <section class="verdict-box" aria-label="Quick Verdict">
+        <h2>Quick Verdict: Which Free Static Host Should You Pick?</h2>
+        <ul>
+          <li>
+            <strong
+              >Best Overall for Blogs, Publications &amp; Client Sites:</strong
+            >
+            <strong>Cloudflare Pages</strong> — Free, unlimited static asset
+            delivery with 500 builds/month and commercial use permitted, plus
+            Workers Paid starting at $5/month if you ever add server logic.
+          </li>
+          <li>
+            <strong>Best for Next.js &amp; Preview Deployments:</strong>
+            <strong>Vercel</strong> — Shortest path from a Next.js repo to
+            preview URLs, App Router, and ISR.
+            <em
+              >(Hobby is non-commercial only; Pro starts at $20/month per
+              deploying seat)</em
+            >
+          </li>
+          <li>
+            <strong>Best for Built-in Forms &amp; Deploy Previews:</strong>
+            <strong>Netlify</strong> — Unlimited free form submissions and
+            branch previews, though the 2026 credit-based Free plan caps all
+            combined activity at 300 credits/month (hard pause when exhausted).
+          </li>
+        </ul>
+      </section>
+
+      <!-- Main Article Body -->
+      <article class="post-body">
+        <p>
+          At 10,000 monthly visits, <strong>Cloudflare Pages</strong>,
+          <strong>Vercel</strong>, and <strong>Netlify</strong> all look equally
+          free. Once a site grows to real traffic—or starts earning affiliate
+          and AdSense revenue—their commercial rules, bandwidth meters, and
+          deploy-credit caps diverge sharply.
+        </p>
+
+        <p>
+          If you are deciding where to host a static publication (like our
+          <a
+            href="/blogs/posts/2026/12/zero-cost-static-publishing-stack-cloudflare.html"
+            style="color: var(--cobalt); font-weight: 600"
+            >$0/month Praevia Studio stack</a
+          >) or client landing pages in 2026, here is how the numbers actually
+          compare.
+        </p>
+
+        <h2>Free Tier &amp; Pro Plan Comparison (2026)</h2>
+        <div class="table-wrap">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Feature / Limit</th>
+                <th>Cloudflare Pages</th>
+                <th>Vercel</th>
+                <th>Netlify</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Static Bandwidth (Free)</strong></td>
+                <td>
+                  <strong>Unlimited &amp; free</strong> for direct static assets
+                </td>
+                <td>100 GB / month (Fast Data Transfer)</td>
+                <td>
+                  Shared 300-credit pool (~15 GB max if spent only on bandwidth)
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Commercial Use on Free?</strong></td>
+                <td>Yes</td>
+                <td>No (Hobby is personal / non-commercial only)</td>
+                <td>Yes (subject to 300-credit hard cap)</td>
+              </tr>
+              <tr>
+                <td><strong>Build / Deploy Limit (Free)</strong></td>
+                <td>500 builds/month (1 concurrent)</td>
+                <td>100 deployments/day (6,000 build mins/mo)</td>
+                <td>
+                  15 credits per prod deploy (~20 deploys/mo max; previews free)
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Built-In Forms</strong></td>
+                <td>No (pair with Web3Forms or Workers)</td>
+                <td>No (requires API route or form service)</td>
+                <td>Yes — unlimited free submissions on credit plans</td>
+              </tr>
+              <tr>
+                <td><strong>Starting Paid Plan</strong></td>
+                <td>
+                  Workers Paid: <strong>$5/mo</strong> (10M requests included)
+                </td>
+                <td>
+                  Pro: <strong>$20/mo</strong> per deploying seat ($20 credit
+                  included)
+                </td>
+                <td>Pro: <strong>$20/mo</strong> (unlimited members)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>
+          1. Cloudflare Pages — Best for High-Traffic Static &amp; Commercial
+          Sites
+        </h2>
+        <p>
+          For static HTML/CSS/JS publications, portfolios, and agency client
+          sites, <strong>Cloudflare Pages</strong> removes the biggest risk of
+          modern hosting: surprise bandwidth overages. Direct static asset
+          requests are free and unmetered, with 500 builds per month, 1
+          concurrent build, and up to 100 custom domains per project on the free
+          tier.
+        </p>
+        <p>
+          Even when you attach dynamic edge logic later, Workers Paid starts at
+          <strong>$5/month</strong> and includes 10 million requests—meaning a
+          growing content site stays dramatically cheaper on Cloudflare than
+          usage-metered competitors.
+        </p>
+
+        <h2>2. Vercel — Best Developer Experience for Next.js</h2>
+        <p>
+          Because Vercel builds Next.js, features like App Router, Server
+          Components, image optimization, and Incremental Static Regeneration
+          (ISR) work with zero extra configuration.
+        </p>
+        <div class="callout-note">
+          <strong>Watch the Commercial Rule:</strong> Vercel's free Hobby plan
+          (100 GB bandwidth/month) is restricted to personal, non-commercial
+          projects. Any monetized client site or commercial app requires the
+          <strong>Pro plan at $20/month per deploying seat</strong> (which
+          includes $20 of monthly usage credit and a Flat Rate CDN tier).
+        </div>
+
+        <h2>3. Netlify — Best Built-In Forms &amp; Preview Workflow</h2>
+        <p>
+          Netlify's new credit-based Free plan gives every account a hard
+          <strong>300 credits per month</strong> shared across production
+          deploys (15 credits each), bandwidth (20 credits/GB), web requests (2
+          credits per 10,000), and compute (10 credits/GB-hour). Deploy
+          Previews, branch deploys, failed builds, and
+          <strong>form submissions are free and unlimited</strong>.
+        </p>
+        <p>
+          The main catch is what happens if you hit 300 credits: Netlify pauses
+          every site on the free team until the next billing cycle resets. For
+          small static sites with light traffic, it works smoothly; for
+          image-heavy blogs, 15 GB of bandwidth disappears quickly.
+        </p>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <h3>Which host is cheapest at 100K–1M monthly visits?</h3>
+          <p>
+            For mostly static sites and content publications,
+            <strong>Cloudflare Pages</strong> (or Cloudflare Workers with Static
+            Assets) typically costs the least—often $0 for pure static files or
+            $5/month on Workers Paid—because direct static asset delivery is
+            free.
+          </p>
+        </div>
+        <div class="faq-item">
+          <h3>
+            Should new Cloudflare projects use Pages or Workers with Static
+            Assets?
+          </h3>
+          <p>
+            Both serve direct static assets for free. Cloudflare recommends
+            <strong>Workers with Static Assets</strong> for new full-stack
+            projects that combine a frontend with server code in a single
+            deployment, while Cloudflare Pages remains straightforward for pure
+            Git-connected static sites.
+          </p>
+        </div>
+      </article>
+
+      <!-- Author Bio Box -->
+      <aside class="widget-box" style="margin-top: 48px">
+        <h3>Written by SUVAL</h3>
+        <p style="margin-bottom: 0">
+          Founder and editor at Praevia Studio, based in Gujarat, India. I
+          design websites, test AI creator tools, and document practical
+          software workflows for freelancers and digital builders.
+          <a href="/about/" style="color: var(--cobalt); font-weight: 600"
+            >More about our testing process →</a
+          >
+        </p>
+      </aside>
+    </main>
+
+    <!-- =========================================================
+       8. SITE FOOTER
+  ========================================================== -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-bottom">
+          <span>© 2026 Praevia Studio. All rights reserved.</span>
+          <span>
+            <a href="/about/">About</a> · <a href="/contact/">Contact</a> ·
+            <a href="/privacy-policy/">Privacy Policy</a> ·
+            <a href="/disclaimer/">Disclaimer</a> ·
+            <a href="/terms/">Terms</a>
+          </span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Mobile Navigation Toggle Script -->
+    <script>
+      const menuBtn = document.getElementById('menu-toggle')
+      const navDrawer = document.getElementById('nav-drawer')
+      if (menuBtn && navDrawer) {
+        menuBtn.addEventListener('click', () => {
+          const isOpen = navDrawer.classList.toggle('is-open')
+          menuBtn.setAttribute('aria-expanded', isOpen)
+          menuBtn.textContent = isOpen ? '✕ Close' : '☰ Menu'
+        })
+      }
+    </script>
+  </body>
+</html>

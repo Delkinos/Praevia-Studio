@@ -1,5 +1,20 @@
 [
   {
+    "title": "Cloudflare Pages vs. Vercel vs. Netlify (2026): Free Limits &amp; Real Costs",
+    "slug": "/blogs/posts/2026/12/cloudflare-pages-vs-vercel-vs-netlify-2026.html",
+    "category": "Case Studies",
+    "categorySlug": "case-studies",
+    "date": "2026-12-23",
+    "displayDate": "December 23, 2026",
+    "readTime": "8 min read",
+    "author": "SUVAL",
+    "featured": false,
+    "editorsPick": true,
+    "mustRead": false,
+    "image": "/blogs/posts/2026/12/cloudflare-vercel-netlify.png",
+    "excerpt": "Compare Cloudflare Pages, Vercel, and Netlify in 2026: real free plan bandwidth and credit limits, commercial use rules, build caps, and costs at scale."
+  },
+  {
     "title": "Best AI Image Generators for Bloggers &amp; Designers in 2026",
     "slug": "/blogs/posts/2026/12/best-ai-image-generators-bloggers-designers.html",
     "category": "AI Tools",
