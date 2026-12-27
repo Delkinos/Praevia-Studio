@@ -1,5 +1,20 @@
 [
   {
+    "title": "Resend vs. Brevo (2026): Free Limits, API Quotas &amp; Email Pricing",
+    "slug": "/blogs/posts/2026/12/resend-vs-brevo-email-pricing-2026.html",
+    "category": "Workflows",
+    "categorySlug": "workflows",
+    "date": "2026-12-27",
+    "displayDate": "December 27, 2026",
+    "readTime": "7 min read",
+    "author": "SUVAL",
+    "featured": false,
+    "editorsPick": true,
+    "mustRead": false,
+    "image": "/blogs/posts/2026/12/resend-vs-brevo.png",
+    "excerpt": "Compare Resend vs. Brevo in late 2026: 100/day vs. 300/day free caps, $9 Starter vs. $20 Pro pricing, overage math at 100K emails, and developer API limits."
+  },
+  {
     "title": "ClickUp vs. Notion vs. Linear (2026): Pricing, AI Credits &amp; Workflows",
     "slug": "/blogs/posts/2026/12/clickup-vs-notion-vs-linear-2026.html",
     "category": "Workflows",
