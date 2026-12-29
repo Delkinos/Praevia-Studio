@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- =========================================================
+       1. BASIC PAGE & MOBILE VIEWPORT SETTINGS
+  ========================================================== -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- =========================================================
+       2. GOOGLE SEO TAGS
+  ========================================================== -->
+    <title>
+      Supabase vs. Firebase in 2026: Free Tiers, Pricing &amp; Real Overage
+      Costs
+    </title>
+    <meta
+      name="description"
+      content="Compare Supabase vs. Firebase in late 2026: 500 MB Postgres vs. 1 GiB Firestore free tiers, $25/mo Pro spend caps vs. Blaze pay-as-you-go billing, and pausing rules."
+    />
+    <link
+      rel="canonical"
+      href="https://www.praeviastudio.com/blogs/posts/2026/12/supabase-vs-firebase-pricing-2026.html"
+    />
+
+    <!-- =========================================================
+       3. SOCIAL SHARING TAGS (Open Graph)
+  ========================================================== -->
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Praevia Studio" />
+    <meta
+      property="og:title"
+      content="Supabase vs. Firebase in 2026: Free Tiers &amp; Real Overage Costs"
+    />
+    <meta
+      property="og:description"
+      content="Side-by-side breakdown of Supabase ($0 Free, $25/mo Pro with default spend cap) vs. Firebase (Spark free tier, Blaze pay-as-you-go) for web and mobile builders."
+    />
+    <meta
+      property="og:url"
+      content="https://www.praeviastudio.com/blogs/posts/2026/12/supabase-vs-firebase-pricing-2026.html"
+    />
+    <meta
+      property="og:image"
+      content="https://www.praeviastudio.com/blogs/posts/2026/12/supabase-vs-firebase.png"
+    />
+
+    <!-- =========================================================
+       4. PRAEVIA CMS METADATA (Read automatically by `node publish.js`)
+  ========================================================== -->
+    <meta
+      name="post-title"
+      content="Supabase vs. Firebase in 2026: Free Tiers, Pricing &amp; Real Overage Costs"
+    />
+    <meta name="post-category" content="Web Builders" />
+    <meta name="post-date" content="2026-12-29" />
+    <meta name="post-read-time" content="8 min read" />
+    <meta
+      name="post-image"
+      content="/blogs/posts/2026/12/supabase-vs-firebase.png"
+    />
+    <meta name="post-featured" content="false" />
+    <meta name="post-editors-pick" content="true" />
+    <meta name="post-must-read" content="false" />
+
+    <!-- =========================================================
+       5. STRUCTURED DATA (JSON-LD Article Schema)
+  ========================================================== -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Supabase vs. Firebase in 2026: Free Tiers, Pricing & Real Overage Costs",
+        "description": "Compare Supabase vs. Firebase in late 2026: 500 MB Postgres vs. 1 GiB Firestore free tiers, $25/mo Pro spend caps vs. Blaze pay-as-you-go billing, and pausing rules.",
+        "image": "https://www.praeviastudio.com/blogs/posts/2026/12/supabase-vs-firebase.png",
+        "datePublished": "2026-12-29",
+        "dateModified": "2026-12-29",
+        "author": {
+          "@type": "Person",
+          "name": "SUVAL",
+          "url": "https://www.praeviastudio.com/about/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Praevia Studio",
+          "url": "https://www.praeviastudio.com/"
+        }
+      }
+    </script>
+
+    <!-- Shared Site Stylesheet -->
+    <link rel="stylesheet" href="/styles.css" />
+
+    <!-- Post-Specific Styles -->
+    <style>
+      .post-container {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 40px 24px 72px;
+      }
+      .breadcrumbs {
+        font-family: var(--mono);
+        font-size: 0.75rem;
+        color: var(--muted);
+        margin-bottom: 18px;
+      }
+      .breadcrumbs a:hover {
+        color: var(--cobalt);
+      }
+      .disclosure-box {
+        background: var(--paper-alt);
+        border-left: 3px solid var(--cobalt);
+        padding: 12px 16px;
+        font-size: 0.85rem;
+        color: var(--ink-soft);
+        margin-bottom: 24px;
+        border-radius: 0 var(--radius) var(--radius) 0;
+      }
+      .post-title {
+        font-family: var(--display);
+        font-size: clamp(1.9rem, 3.6vw, 2.65rem);
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: -0.025em;
+        margin: 12px 0 14px;
+      }
+      .post-hero-img {
+        border-radius: var(--radius);
+        overflow: hidden;
+        border: 1px solid var(--line);
+        margin: 24px 0 32px;
+        aspect-ratio: 16 / 9;
+        background: var(--paper-alt);
+      }
+      .verdict-box {
+        background: var(--paper-alt);
+        border: 1px solid var(--ink);
+        border-radius: var(--radius);
+        padding: 24px;
+        margin: 28px 0 36px;
+      }
+      .verdict-box h2 {
+        font-family: var(--display);
+        font-size: 1.25rem;
+        margin-bottom: 12px;
+      }
+      .verdict-box ul {
+        padding-left: 20px;
+      }
+      .verdict-box li {
+        margin-bottom: 10px;
+        font-size: 0.96rem;
+      }
+      .verdict-box a {
+        color: var(--cobalt);
+        font-weight: 600;
+      }
+      .post-body {
+        font-size: 1.05rem;
+        line-height: 1.78;
+        color: var(--ink);
+      }
+      .post-body h2 {
+        font-family: var(--display);
+        font-size: 1.6rem;
+        line-height: 1.25;
+        margin: 42px 0 14px;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+      }
+      .post-body h3 {
+        font-family: var(--display);
+        font-size: 1.2rem;
+        margin: 24px 0 10px;
+      }
+      .post-body p {
+        margin-bottom: 18px;
+      }
+      .post-body ul,
+      .post-body ol {
+        padding-left: 22px;
+        margin-bottom: 20px;
+      }
+      .post-body li {
+        margin-bottom: 8px;
+      }
+      .table-wrap {
+        overflow-x: auto;
+        margin: 24px 0 32px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--paper);
+      }
+      .comparison-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+        text-align: left;
+      }
+      .comparison-table th,
+      .comparison-table td {
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--line);
+      }
+      .comparison-table th {
+        background: var(--paper-alt);
+        font-family: var(--mono);
+        font-size: 0.76rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .callout-note {
+        background: var(--paper-alt);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 18px 20px;
+        margin: 24px 0;
+        font-size: 0.95rem;
+      }
+      .cta-btn {
+        display: inline-block;
+        background: var(--cobalt);
+        color: #ffffff;
+        font-family: var(--mono);
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        padding: 11px 20px;
+        border-radius: var(--radius);
+        margin: 6px 0 24px;
+      }
+      .cta-btn:hover {
+        background: var(--ink);
+        color: #ffffff;
+      }
+      .faq-item {
+        border-bottom: 1px solid var(--line);
+        padding: 16px 0;
+      }
+      .faq-item h3 {
+        margin-top: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- =========================================================
+       6. SITE HEADER (With Responsive Mobile Dropdown)
+  ========================================================== -->
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="/" class="brand">
+          <img
+            class="brand-mark"
+            src="/assets/images/favicon/logo.png"
+            alt="Praevia Studio"
+          />
+          <span class="brand-text">Praevia Studio</span>
+        </a>
+
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+
+        <div class="nav-drawer" id="nav-drawer">
+          <nav class="nav-links" aria-label="Primary Navigation">
+            <a href="/category/ai-tools/">AI Tools</a>
+            <a href="/category/web-builders/">Web Builders</a>
+            <a href="/category/workflows/">Workflows</a>
+            <a href="/category/case-studies/">Case Studies</a>
+            <a href="/about/">About</a>
+          </nav>
+          <div class="nav-actions">
+            <a href="/#newsletter" class="btn-primary">Subscribe</a>
+            <a href="/contact/" class="nav-contact-link">Contact</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- =========================================================
+       7. MAIN ARTICLE CONTENT
+  ========================================================== -->
+    <main class="post-container">
+      <!-- Breadcrumbs -->
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a> /
+        <a href="/category/web-builders/">Web Builders</a> /
+        <span>Supabase vs. Firebase (2026)</span>
+      </nav>
+
+      <!-- Affiliate Disclosure -->
+      <div class="disclosure-box">
+        <strong>Affiliate Disclosure:</strong> Some outbound links in this guide
+        are affiliate links (routed via <code>/go/</code>). If you purchase a
+        paid plan through them, Praevia Studio may earn a commission at zero
+        extra cost to you.
+      </div>
+
+      <!-- Article Header -->
+      <header>
+        <span class="badge-yellow">Web Builders</span>
+        <h1 class="post-title">
+          Supabase vs. Firebase in 2026: Free Tiers, Pricing &amp; Real Overage
+          Costs
+        </h1>
+        <div class="card-meta">
+          By SUVAL · Updated December 29, 2026 · 8 min read
+        </div>
+      </header>
+
+      <!-- Featured 16:9 Image -->
+      <figure class="post-hero-img">
+        <img
+          src="/blogs/posts/2026/12/supabase-vs-firebase.png"
+          alt="Side-by-side comparison of Supabase Postgres database dashboard and Firebase Firestore console in 2026"
+        />
+      </figure>
+
+      <!-- Quick Verdict Box -->
+      <section class="verdict-box" aria-label="Quick Verdict">
+        <h2>Quick Verdict: Supabase or Firebase in 2026?</h2>
+        <ul>
+          <li>
+            <strong>Choose Supabase if:</strong> You want relational Postgres
+            tables, open-source portability, unlimited API requests, and a
+            predictable <strong>Pro plan ($25/month)</strong> with a spend cap
+            enabled by default. —
+            <a href="/go/supabase" rel="nofollow sponsored"
+              >Start Free on Supabase →</a
+            >
+          </li>
+          <li>
+            <strong>Choose Firebase if:</strong> You are building a mobile-first
+            app that needs built-in offline sync, Google Cloud integrations, or
+            an always-on free hobby tier (<strong>Spark</strong>) that does not
+            pause after a week of inactivity. —
+            <a href="/go/firebase" rel="nofollow sponsored"
+              >Explore Firebase →</a
+            >
+          </li>
+        </ul>
+      </section>
+
+      <!-- Main Article Body -->
+      <article class="post-body">
+        <p>
+          Most <strong>Supabase vs. Firebase</strong> comparisons start with SQL
+          versus NoSQL. That architectural difference matters—but for solo
+          builders and freelancers shipping client apps, what usually bites
+          first is
+          <strong
+            >how each platform meters usage and handles free-tier limits</strong
+          >.
+        </p>
+
+        <h2>Side-by-Side Comparison (Late 2026)</h2>
+        <div class="table-wrap">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Feature / Limit</th>
+                <th>Supabase (2026)</th>
+                <th>Firebase (2026)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Database Model</strong></td>
+                <td>PostgreSQL (relational SQL)</td>
+                <td>Firestore (NoSQL document store)</td>
+              </tr>
+              <tr>
+                <td><strong>Free Database Quota</strong></td>
+                <td>500 MB disk, shared CPU, 500 MB RAM (2 active projects)</td>
+                <td>
+                  1 GiB Firestore, 50K reads, 20K writes &amp; 20K deletes/day
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Free Auth Users</strong></td>
+                <td>50,000 MAU</td>
+                <td>50,000 MAU free (base auth / Identity Platform)</td>
+              </tr>
+              <tr>
+                <td><strong>Free File Storage &amp; Egress</strong></td>
+                <td>1 GB storage, 5 GB egress</td>
+                <td>5 GB storage, 10 GiB/mo network egress</td>
+              </tr>
+              <tr>
+                <td><strong>Free Project Pausing</strong></td>
+                <td><strong>Pauses after 1 week idle</strong></td>
+                <td>Does not pause by default</td>
+              </tr>
+              <tr>
+                <td><strong>Entry Paid Plan</strong></td>
+                <td>
+                  <strong>Pro:</strong> $25/month (8 GB disk, 100K MAU, 250 GB
+                  egress)
+                </td>
+                <td><strong>Blaze:</strong> Pay-as-you-go ($0 base fee)</td>
+              </tr>
+              <tr>
+                <td><strong>Spend Control</strong></td>
+                <td>Spend cap <strong>on by default</strong></td>
+                <td>Budget alerts &amp; Cloud Billing rules</td>
+              </tr>
+              <tr>
+                <td><strong>Open Source / Self-Host</strong></td>
+                <td>Yes (Docker / standard Postgres dump)</td>
+                <td>No (proprietary; local emulators only)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>1. Free Tiers: Idle Pausing vs. Daily Read Caps</h2>
+        <p>
+          Both platforms let you prototype for $0 without a credit card, but
+          they impose completely different constraints:
+        </p>
+        <ul>
+          <li>
+            <strong>Supabase Free</strong> gives you
+            <strong>50,000 monthly active users (MAU)</strong>, unlimited API
+            requests, 500,000 Edge Function invocations, and a 500 MB Postgres
+            database across up to 2 active projects. The catch is that free
+            projects
+            <strong>pause automatically after 1 week of inactivity</strong
+            >—making it great for active development, less ideal for a quiet
+            side project that must stay awake 24/7.
+          </li>
+          <li>
+            <strong>Firebase Spark</strong> does not pause idle apps and gives
+            you 1 GiB of Firestore data plus 5 GB of storage. Its catch is
+            <strong>daily operation caps</strong>: 50,000 reads, 20,000 writes,
+            and 20,000 deletes per day. A dashboard that re-fetches an entire
+            collection on every page reload can exhaust 50,000 reads faster than
+            expected.
+          </li>
+        </ul>
+
+        <h2>2. Paid Plans: Flat $25/Mo vs. Pay-As-You-Go</h2>
+        <p>
+          Once you move to production,
+          <strong>Supabase Pro ($25/month)</strong> includes $10/month in
+          compute credits (covering one Micro instance), 8 GB of database disk
+          ($0.125/GB beyond), 100,000 MAU ($0.00325/MAU beyond), 100 GB storage
+          ($0.0213/GB beyond), and 250 GB egress ($0.09/GB beyond)—with
+          <strong>no per-read billing</strong> and a spend cap switched on by
+          default.
+        </p>
+        <p>
+          <strong>Firebase Blaze</strong> has no fixed monthly fee and keeps the
+          Spark free quotas underneath, charging only for overages (roughly
+          $0.03 per 100,000 Firestore reads and $0.09 per 100,000 writes in
+          <code>us-central1</code>; rates vary by region). For low-traffic apps,
+          Blaze can cost just a few dollars a month. For read-heavy apps—say 10
+          million to 50 million reads per month—Firestore bills scale quickly
+          compared to Supabase's flat base plan.
+        </p>
+
+        <div class="callout-note">
+          <strong>Server Code Note:</strong> On Supabase, Edge Functions are
+          included even on the Free plan. On Firebase, Cloud Functions (such as
+          a Stripe webhook handler) require upgrading to the pay-as-you-go Blaze
+          plan.
+        </div>
+
+        <a href="/go/supabase" class="cta-btn" rel="nofollow sponsored"
+          >Start Free on Supabase →</a
+        >
+        <a
+          href="/go/firebase"
+          class="cta-btn"
+          rel="nofollow sponsored"
+          style="background: var(--ink); margin-left: 10px"
+          >Explore Firebase Plans →</a
+        >
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <h3>Can I move off Supabase later if my app outgrows it?</h3>
+          <p>
+            Yes. Because Supabase runs standard PostgreSQL, you can export your
+            database with <code>pg_dump</code> and move to any Postgres host—or
+            self-host Supabase directly via Docker.
+          </p>
+        </div>
+        <div class="faq-item">
+          <h3>Which is better for mobile apps that go offline frequently?</h3>
+          <p>
+            <strong>Firebase</strong> still holds an edge for offline-first
+            mobile apps thanks to Firestore's built-in <code>onSnapshot</code>
+            listeners and native offline cache synchronization.
+          </p>
+        </div>
+      </article>
+
+      <!-- Author Bio Box -->
+      <aside class="widget-box" style="margin-top: 48px">
+        <h3>Written by SUVAL</h3>
+        <p style="margin-bottom: 0">
+          Founder and editor at Praevia Studio, based in Gujarat, India. I
+          design websites, test AI creator tools, and document practical
+          software workflows for freelancers and digital builders.
+          <a href="/about/" style="color: var(--cobalt); font-weight: 600"
+            >More about our testing process →</a
+          >
+        </p>
+      </aside>
+    </main>
+
+    <!-- =========================================================
+       8. SITE FOOTER
+  ========================================================== -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-bottom">
+          <span>© 2026 Praevia Studio. All rights reserved.</span>
+          <span>
+            <a href="/about/">About</a> · <a href="/contact/">Contact</a> ·
+            <a href="/privacy-policy/">Privacy Policy</a> ·
+            <a href="/disclaimer/">Disclaimer</a> ·
+            <a href="/terms/">Terms</a>
+          </span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Mobile Navigation Toggle Script -->
+    <script>
+      const menuBtn = document.getElementById('menu-toggle')
+      const navDrawer = document.getElementById('nav-drawer')
+      if (menuBtn && navDrawer) {
+        menuBtn.addEventListener('click', () => {
+          const isOpen = navDrawer.classList.toggle('is-open')
+          menuBtn.setAttribute('aria-expanded', isOpen)
+          menuBtn.textContent = isOpen ? '✕ Close' : '☰ Menu'
+        })
+      }
+    </script>
+  </body>
+</html>
