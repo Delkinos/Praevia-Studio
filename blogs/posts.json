@@ -1,5 +1,20 @@
 [
   {
+    "title": "Static HTML vs. Next.js vs. Astro (2026): Build Speeds &amp; Lighthouse Benchmarks",
+    "slug": "/blogs/posts/2026/12/static-html-vs-nextjs-vs-astro-benchmarks-2026.html",
+    "category": "Case Studies",
+    "categorySlug": "case-studies",
+    "date": "2026-12-31",
+    "displayDate": "December 31, 2026",
+    "readTime": "8 min read",
+    "author": "SUVAL",
+    "featured": false,
+    "editorsPick": true,
+    "mustRead": false,
+    "image": "/blogs/posts/2026/12/static-html-nextjs-astro.png",
+    "excerpt": "Case study comparing vanilla static HTML, Astro, and Next.js for content blogs in 2026: build times, JS payload (0 KB vs. 80–120 KB+), and Lighthouse scores."
+  },
+  {
     "title": "Runway vs. Pika vs. Kling AI (2026): Real Credit Costs &amp; Limits",
     "slug": "/blogs/posts/2026/12/runway-vs-pika-vs-kling-ai-video-2026.html",
     "category": "AI Tools",
