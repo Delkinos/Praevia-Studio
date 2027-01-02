@@ -30,6 +30,21 @@
     "excerpt": "Case study comparing vanilla static HTML, Astro, and Next.js for content blogs in 2026: build times, JS payload (0 KB vs. 80–120 KB+), and Lighthouse scores."
   },
   {
+    "title": "Suno vs. Udio (2026): Commercial Rights, Downloads &amp; YouTube Safety",
+    "slug": "/blogs/posts/2026/12/suno-vs-udio-youtube-commercial-rights-2027.html",
+    "category": "AI Tools",
+    "categorySlug": "ai-tools",
+    "date": "2026-12-31",
+    "displayDate": "December 31, 2026",
+    "readTime": "8 min read",
+    "author": "SUVAL",
+    "featured": false,
+    "editorsPick": true,
+    "mustRead": false,
+    "image": "/blogs/posts/2026/12/suno-vs-udio.png",
+    "excerpt": "Compare Suno vs. Udio in late 2026 for YouTube and client videos: real pricing ($10/$8 vs. $10/$8), download caps, stem separation, and commercial licensing."
+  },
+  {
     "title": "Runway vs. Pika vs. Kling AI (2026): Real Credit Costs &amp; Limits",
     "slug": "/blogs/posts/2026/12/runway-vs-pika-vs-kling-ai-video-2026.html",
     "category": "AI Tools",

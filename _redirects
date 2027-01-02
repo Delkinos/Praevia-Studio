@@ -32,12 +32,13 @@
 /go/brevo https://www.brevo.com/ 302
 /go/cal https://cal.com/ 302
 /go/calendly https://calendly.com/ 302
-/go/supabase   https://supabase.com/            302
-/go/firebase   https://firebase.google.com/     302
-/go/runway   https://runway.com/       302
-/go/pika     https://pika.art/         302
-/go/kling    https://klingai.com/      302
-/go/loom           https://www.loom.com/     302
-/go/tella          https://www.tella.com/    302
-/go/screenstudio   https://screen.studio/    302
-
+/go/supabase https://supabase.com/ 302
+/go/firebase https://firebase.google.com/ 302
+/go/runway https://runway.com/ 302
+/go/pika https://pika.art/ 302
+/go/kling https://klingai.com/ 302
+/go/loom https://www.loom.com/ 302
+/go/tella https://www.tella.com/ 302
+/go/screenstudio https://screen.studio/ 302
+/go/suno https://suno.com/ 302
+/go/udio https://www.udio.com/ 302
